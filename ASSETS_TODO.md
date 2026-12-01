@@ -46,7 +46,7 @@ Reemplazan a las de IA con el mismo nombre de archivo: clase llena, recepción, 
 
 ## Video de la portada (1-dic-2026)
 
-`public/video/portada.mp4` (1920×1080, 11,9 s) y `portada-movil.mp4` (720×1280, recorte central del
+`public/video/portada-cine.mp4` (1920×1080, 11,9 s) y `portada-cine-movil.mp4` (720×1280, recorte central del
 mismo montaje), con sus `.jpg` de carga. Tres planos generados con Veo 3.1 fast en Google
 (`generar-google`), 1080p sin audio, a partir de un cuadro inicial cada uno, unidos con fundidos
 de 0,6 s y cerrando sobre el primero para que el loop no salte. Pedido de Lautaro: "tiene que ser
@@ -59,5 +59,7 @@ cine: un plano detalle, una coreografía y un plano más general", como los vide
 
 Fuentes, cuadros iniciales y prompts: `assets/gen/out/portada-1-dic/` (`PROMPTS.md`).
 Costo: USD 1,88 (dos cuadros con Nano Banana Pro + 16 s de Veo).
+**Si se cambia el video, cambiarle el nombre al archivo** (los de `public/` se sirven con una semana
+de caché y el navegador sigue mostrando el anterior).
 Pendiente si se quiere mejorar: generar los tres planos en vertical nativo para celular (hoy es un
 recorte y se pierde casi toda la gente de los costados).
