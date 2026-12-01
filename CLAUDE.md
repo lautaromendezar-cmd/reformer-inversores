@@ -150,4 +150,5 @@ pantalla tenga video de fondo con una frase, como Studio Pilates y KX Pilates.
   Quedan por revisar con ese criterio los pilares 5 y 6 de Sistema.
 - El header va en claro mientras está sobre el video (`data-sobre-video`, reglas fuera de capas al
   final de `globals.css`).
-- El video es provisorio: ver `ASSETS_TODO.md`.
+- El video son tres planos de Veo (detalle, coreografía, general) montados en loop: ver
+  `ASSETS_TODO.md`. La versión de celular es un recorte central.

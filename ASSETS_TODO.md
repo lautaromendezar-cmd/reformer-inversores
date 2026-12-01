@@ -44,15 +44,20 @@ autorización de Artagaveytia-Mantel antes de publicar.
 ### 3. Fotos reales (cuando exista la primera sede)
 Reemplazan a las de IA con el mismo nombre de archivo: clase llena, recepción, equipo de la sede.
 
-## Video de la portada (1-dic-2026): PROVISORIO
+## Video de la portada (1-dic-2026)
 
-`public/video/portada.mp4` (1920×1080), `portada-movil.mp4` (720×1280) y sus `.jpg` de carga son un
-recorte del clip `../fosque-reformer/video-raw/hacia-el-sol.mp4` (tramo 10,2 s a 15,6 s, el avance
-dentro de la sala), en ida y vuelta para que el loop no salte. Sin costo. Gerardo pidió "un pedacito
-del salón, una parte linda, que no muestre todo": cuando el armado esté aprobado, generar el clip
-definitivo a medida de este encuadre (sol a la derecha del texto en escritorio, arriba en celular).
+`public/video/portada.mp4` (1920×1080, 11,9 s) y `portada-movil.mp4` (720×1280, recorte central del
+mismo montaje), con sus `.jpg` de carga. Tres planos generados con Veo 3.1 fast en Google
+(`generar-google`), 1080p sin audio, a partir de un cuadro inicial cada uno, unidos con fundidos
+de 0,6 s y cerrando sobre el primero para que el loop no salte. Pedido de Lautaro: "tiene que ser
+cine: un plano detalle, una coreografía y un plano más general", como los videos de fosque.com.
 
-```
-ffmpeg -ss 10.2 -t 5.4 -i hacia-el-sol.mp4 -filter_complex "[0:v]crop=1344:756:130:40,scale=1920:1080:flags=lanczos,split[a][b];[b]reverse[r];[a][r]concat=n=2:v=1,format=yuv420p[v]" -map "[v]" -an -c:v libx264 -preset slow -crf 27 -movflags +faststart portada.mp4
-ffmpeg -ss 10.2 -t 5.4 -i hacia-el-sol.mp4 -filter_complex "[0:v]crop=540:960:824:120,scale=720:1280:flags=lanczos,split[a][b];[b]reverse[r];[a][r]concat=n=2:v=1,format=yuv420p[v]" -map "[v]" -an -c:v libx264 -preset slow -crf 27 -movflags +faststart portada-movil.mp4
-```
+1. **Detalle** (4 s): resortes y placa del Reformer en foco, alumna y sol desenfocados.
+2. **Coreografía** (6 s): piernas en sincronía, la instructora camina por el pasillo. Cuadro inicial:
+   `assets/img/clase-salon-sol.jpg`.
+3. **General** (6 s): toda la sala estirando de costado hacia el sol.
+
+Fuentes, cuadros iniciales y prompts: `assets/gen/out/portada-1-dic/` (`PROMPTS.md`).
+Costo: USD 1,88 (dos cuadros con Nano Banana Pro + 16 s de Veo).
+Pendiente si se quiere mejorar: generar los tres planos en vertical nativo para celular (hoy es un
+recorte y se pierde casi toda la gente de los costados).

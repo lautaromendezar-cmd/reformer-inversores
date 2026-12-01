@@ -5,8 +5,8 @@
 // - La frase entra palabra por palabra cuando se levanta el preloader.
 // - Al scrollear, el video se acerca apenas y el texto se va antes que la imagen.
 // - Con "reducir movimiento" el video no arranca: queda el cuadro fijo (poster).
-// El video es PROVISORIO (1-dic-2026): un recorte del clip "hacia el sol" del B2C, ida y vuelta
-// para que el loop no salte. Fuente y comando en ASSETS_TODO.md.
+// El video: tres planos de Veo (detalle, coreografía, general) montados en loop. Fuentes y
+// prompts en assets/gen/out/portada-1-dic/; cómo se armó, en ASSETS_TODO.md.
 
 import Link from "next/link";
 import { useLayoutEffect, useRef } from "react";
