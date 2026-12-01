@@ -812,3 +812,29 @@ html.precargando body {
     padding-bottom: 6.5rem;
   }
 }
+
+/* ---------- Portada (components/landing/Portada.tsx) ----------
+   El botón sobre el video: claro, para que no se pierda contra la imagen oscura. */
+.portada-boton {
+  background: var(--color-hueso);
+  color: var(--color-noche);
+}
+.portada-boton:hover {
+  background: var(--color-luz);
+}
+/* El header mientras está sobre el video (arriba de todo en la landing): todo en claro.
+   Fuera de las capas a propósito: tiene que ganarle a las utilidades de color de cada ítem. */
+header[data-sobre-video] :is(a, button, span, sup, svg) {
+  color: var(--color-hueso);
+}
+header[data-sobre-video] nav,
+header[data-sobre-video] button {
+  background-color: rgb(239 231 221 / 0.14);
+}
+header[data-sobre-video] .boton-noche {
+  background-color: var(--color-hueso);
+  color: var(--color-noche);
+}
+header[data-sobre-video] .boton-noche span {
+  color: inherit;
+}

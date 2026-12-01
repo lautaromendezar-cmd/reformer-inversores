@@ -1,7 +1,8 @@
 "use client";
 
-// Hero en dos tiempos.
-// 1) Primera pantalla: sólo el mensaje sobre el follaje, a pantalla completa. El titular entra
+// La segunda parte, debajo de la Portada (video + frase). En dos tiempos.
+// 1) Una pantalla: sólo el mensaje sobre el follaje, a pantalla completa. Entra al llegar con el
+//    scroll (ya no con el preloader: dejó de ser la primera pantalla). El titular entra
 //    palabra por palabra; "15" y "25" cuentan; después las palabras reaccionan al cursor (se
 //    despegan y se tiñen de ámbar cuando pasa cerca).
 // 2) Al scrollear, el escenario queda fijo: el mensaje se va por renglones y la foto, que estaba
@@ -20,7 +21,6 @@ import Follaje from "@/components/Follaje";
 import { hero, ecuacion } from "@/content/landing";
 import { fotos } from "@/lib/imagenes";
 import { escalonado, movimientoReducido } from "@/lib/motion";
-import { precargaLista } from "@/lib/precarga";
 
 gsap.registerPlugin(ScrollTrigger, SplitText);
 
@@ -40,19 +40,19 @@ export default function Hero() {
 
     const ctx = gsap.context(() => {
       const resto = gsap.utils.toArray<HTMLElement>("[data-hero-entra]");
-      // Sólo desplazamiento en la bajada (es candidata a LCP y no puede esperar al preloader)
-      gsap.set(resto, { y: 28 });
+      gsap.set(resto, { y: 28, opacity: 0 });
       gsap.set(titulo.current, { opacity: 0 });
 
       // ---------- 1) La entrada ----------
-      precargaLista.then(() => {
+      const entrar = () => {
         split = SplitText.create(titulo.current!, { type: "words" });
         gsap.set(titulo.current, { opacity: 1 });
         gsap
           .timeline({ onComplete: despertar })
           .from(split.words, { yPercent: 55, opacity: 0, filter: "blur(14px)", duration: 1.5, ease: "expo.out", stagger: 0.055 })
-          .to(resto, { y: 0, duration: 1.3, ease: "expo.out", stagger: escalonado.items }, 0.5);
-      });
+          .to(resto, { y: 0, opacity: 1, duration: 1.3, ease: "expo.out", stagger: escalonado.items }, 0.5);
+      };
+      ScrollTrigger.create({ trigger: el, start: "top 62%", once: true, onEnter: entrar });
 
       // Terminada la entrada: se sacan las máscaras (recortarían el movimiento) y las palabras
       // quedan sueltas para reaccionar al cursor.
@@ -81,7 +81,7 @@ export default function Hero() {
           r: gsap.quickTo(p, "rotation", { duration: 0.6, ease: "power3.out" }),
         }));
         const mover = (e: PointerEvent) => {
-          if (window.scrollY > window.innerHeight * 0.5) return;
+          if (el!.getBoundingClientRect().top < -window.innerHeight * 0.5) return;
           estado.forEach((s) => {
             const r = s.p.getBoundingClientRect();
             const dx = e.clientX - (r.left + r.width / 2);
@@ -141,7 +141,7 @@ export default function Hero() {
   }, []);
 
   return (
-    <section ref={raiz} className="relative isolate bg-lino" aria-labelledby="hero-titulo">
+    <section ref={raiz} id="modelo" className="relative isolate bg-lino" aria-labelledby="hero-titulo">
       <div className="hero-pista" data-hero-pista>
         <div className="hero-escenario">
           {/* El fondo vivo: sombras de palmas, como el mural de la sala (components/Follaje.tsx) */}
@@ -158,13 +158,13 @@ export default function Hero() {
             </div>
 
             <div data-hero-sale="2">
-              <h1 id="hero-titulo" ref={titulo} className="mt-[clamp(1.75rem,4vh,3rem)] max-w-[20ch] text-[length:var(--text-hero)] md:max-w-[28ch]">
+              <h2 id="hero-titulo" ref={titulo} className="mt-[clamp(1.75rem,4vh,3rem)] max-w-[20ch] text-[length:var(--text-hero)] md:max-w-[28ch]">
                 <span className="mb-[0.35em] block max-w-none font-[family-name:var(--font-cuerpo)] text-[0.5em] font-normal leading-tight tracking-[-0.02em] text-noche/55">{hero.titulo[0]}</span>
                 <span className="text-ambar-hondo" data-hero-destacado>
                   {hero.titulo[1]}
                 </span>
                 {hero.titulo[2]}
-              </h1>
+              </h2>
             </div>
 
             </div>
@@ -187,7 +187,7 @@ export default function Hero() {
 
           {/* 2 · La foto, que se abre al scrollear, con la Ecuación Financiera encima */}
           <div className="hero-foto" data-hero-foto>
-            <Image src={fotos.heroNegocios} alt={hero.alt} fill priority placeholder="blur" sizes="(max-width: 1023px) 400vw, 100vw" className="object-cover object-[62%_50%]" />
+            <Image src={fotos.heroNegocios} alt={hero.alt} fill placeholder="blur" sizes="(max-width: 1023px) 400vw, 100vw" className="object-cover object-[58%_40%]" />
             <div data-hero-velo aria-hidden="true" className="absolute inset-0 bg-[linear-gradient(90deg,rgb(23_17_14/0.78)_0%,rgb(23_17_14/0.4)_38%,transparent_66%)] max-lg:bg-[linear-gradient(0deg,rgb(23_17_14/0.85)_0%,rgb(23_17_14/0.3)_55%,transparent_80%)]" />
 
             <div

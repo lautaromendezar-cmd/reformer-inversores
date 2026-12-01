@@ -8,7 +8,9 @@
 // La landing usa sólo estas. Salvo las cuatro de Método, todas estaban hechas de antes.
 // En assets/img/ quedan las demás (lounge, kids, negocio-socios, negocio-portal…) por si se piden.
 
-import heroNegocios from "@/assets/img/hero-negocios.jpg";
+// Negocios en la zona social (recepción), no dentro del salón: pedido de Gerardo del 1-dic-2026.
+// La anterior (fundador y socios en la sala con la clase) quedó en assets/img/hero-negocios.jpg.
+import heroNegocios from "@/assets/img/negocio-recepcion.jpg";
 import claseSalonSol from "@/assets/img/clase-salon-sol.jpg";
 import muralMontana from "@/assets/img/mural-montana.jpg";
 import muralFigura from "@/assets/img/mural-figura.png";

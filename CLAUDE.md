@@ -136,3 +136,18 @@ poco (los reveals se disparan con el scroll). Probar: pestañas de niveles, desl
 This version has breaking changes — APIs, conventions, and file structure may all differ from your training data. Read the relevant guide in `node_modules/next/dist/docs/` before writing any code. Heed deprecation notices.
 
 <!-- END:nextjs-agent-rules -->
+
+## Portada con video (1-dic-2026)
+
+Gerardo pidió (videos desgrabados en `material-22-nov/grabaciones-hero/_analisis/`) que la primera
+pantalla tenga video de fondo con una frase, como Studio Pilates y KX Pilates.
+
+- **Orden:** `Portada` (video de un pedacito del salón + la frase «¿Lo único mejor que disfrutar
+  Fosque Reformer? Es ser dueño de uno.») → `Hero` (el mensaje «Invierte en la evolución…», ahora
+  `h2`, entra con el scroll) → la foto que se abre con la Ecuación Financiera.
+- **Regla de Gerardo: no mezclar negocios con el salón ni con la clase.** Las fotos de negocios van
+  en la zona social (recepción, lounge). Por eso la foto del hero pasó a `negocio-recepcion.jpg`.
+  Quedan por revisar con ese criterio los pilares 5 y 6 de Sistema.
+- El header va en claro mientras está sobre el video (`data-sobre-video`, reglas fuera de capas al
+  final de `globals.css`).
+- El video es provisorio: ver `ASSETS_TODO.md`.

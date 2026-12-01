@@ -22,6 +22,15 @@ vercel deploy --prod --yes --scope lautaro-mendez-s-projects \
 
 Sin las variables, `--prod` pisa el sitio viejo de Partners.
 
+## 1-dic-2026
+
+- **Portada con video** hecha y pusheada (ver `CLAUDE.md`). El video es provisorio (recorte de un
+  clip del B2C): falta generar el definitivo cuando Lautaro apruebe el armado.
+- **Boceto nuevo de Gerardo** (`material-22-nov/boceto-1-dic/`): cambia textos (voseo), cifras y
+  saca secciones. Se le mandó un PDF de 8 preguntas (`material-22-nov/decisiones-1-dic/`).
+  **No tocar el resto del copy hasta que conteste.**
+- Revisar las fotos de los pilares 5 y 6 de Sistema: negocios dentro del salón, que él no quiere.
+
 ## Pendientes
 
 ### Esperando a Gerardo (se le escribió el 24-nov)

@@ -2,7 +2,7 @@
 
 // Header fijo y liviano: a la izquierda la marca sola (isotipo + nombre); a la derecha una
 // cápsula translúcida con los cinco ítems numerados y el botón del dossier adentro.
-// Sobre el hero no tiene fondo; al scrollear la barra toma lino translúcido para que la marca
+// Sobre la portada (video oscuro) no tiene fondo y va en claro (data-sobre-video, globals.css); al scrollear la barra toma lino translúcido para que la marca
 // se lea sobre cualquier bloque, y aparece la línea de progreso.
 // En mobile: marca + Menú, y la barra inferior fija (BarraMovil).
 
@@ -60,6 +60,7 @@ export default function Header() {
   return (
     <>
       <header
+        data-sobre-video={ruta === "/" && !solido && !abierto ? "" : undefined}
         className={`fixed inset-x-0 top-0 z-50 transition-[background-color,backdrop-filter,border-color] duration-500 ${
           solido || abierto ? "border-b border-noche/10 bg-lino/80 backdrop-blur-md" : "border-b border-transparent"
         }`}

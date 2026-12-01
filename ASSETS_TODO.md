@@ -43,3 +43,16 @@ autorización de Artagaveytia-Mantel antes de publicar.
 
 ### 3. Fotos reales (cuando exista la primera sede)
 Reemplazan a las de IA con el mismo nombre de archivo: clase llena, recepción, equipo de la sede.
+
+## Video de la portada (1-dic-2026): PROVISORIO
+
+`public/video/portada.mp4` (1920×1080), `portada-movil.mp4` (720×1280) y sus `.jpg` de carga son un
+recorte del clip `../fosque-reformer/video-raw/hacia-el-sol.mp4` (tramo 10,2 s a 15,6 s, el avance
+dentro de la sala), en ida y vuelta para que el loop no salte. Sin costo. Gerardo pidió "un pedacito
+del salón, una parte linda, que no muestre todo": cuando el armado esté aprobado, generar el clip
+definitivo a medida de este encuadre (sol a la derecha del texto en escritorio, arriba en celular).
+
+```
+ffmpeg -ss 10.2 -t 5.4 -i hacia-el-sol.mp4 -filter_complex "[0:v]crop=1344:756:130:40,scale=1920:1080:flags=lanczos,split[a][b];[b]reverse[r];[a][r]concat=n=2:v=1,format=yuv420p[v]" -map "[v]" -an -c:v libx264 -preset slow -crf 27 -movflags +faststart portada.mp4
+ffmpeg -ss 10.2 -t 5.4 -i hacia-el-sol.mp4 -filter_complex "[0:v]crop=540:960:824:120,scale=720:1280:flags=lanczos,split[a][b];[b]reverse[r];[a][r]concat=n=2:v=1,format=yuv420p[v]" -map "[v]" -an -c:v libx264 -preset slow -crf 27 -movflags +faststart portada-movil.mp4
+```

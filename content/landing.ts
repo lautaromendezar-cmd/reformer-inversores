@@ -5,6 +5,20 @@
 //
 // Lo marcado DUDA está en material-22-nov/DUDAS.md para charlarlo con él.
 
+// La portada: primera pantalla, video del salón con la frase encima. Pedido de Gerardo (videos del
+// 1-dic-2026, desgrabados en material-22-nov/grabaciones-hero/_analisis/): "una frase que
+// represente la cultura, con una promesa", sobre "un pedacito del salón, que no muestre todo".
+// La frase y la etiqueta son las de su boceto del 1-dic (material-22-nov/boceto-1-dic/).
+export const portada = {
+  etiqueta: "Expansión & Franquicias — Argentina y Uruguay",
+  // [0] la pregunta, [1] el remate (en color)
+  titulo: ["¿Lo único mejor que disfrutar Fosque Reformer?", "Es ser dueño de uno."],
+  cta: "Solicitar Dossier Financiero y Territorios",
+  seguir: "Conocé el modelo",
+  alt: "El salón Fosque Reformer: el sol encendido al fondo, el techo de reflejos dorados y el mural de palmas",
+};
+
+// La segunda parte: el mensaje de negocio y, al scrollear, la foto con la Ecuación Financiera.
 export const hero = {
   etiqueta: "Etapa 1: Argentina & Uruguay · Primeros 30 Inversores Operadores Socios",
   // El titular de Gerardo, entero y en su orden, partido en tres para darle jerarquía:
@@ -14,7 +28,8 @@ export const hero = {
     "Impulsado por el Método Gerardo Fosque para brindar una experiencia boutique inmersiva y resultados físicos, energéticos y emocionales en grupos amplios. Retorno estimado de 18 a 24 meses en Argentina y Uruguay.",
   cta: "Solicitar Dossier Financiero y Territorios",
   ctaSecundario: "Explorar Salón & Simulador",
-  alt: "En la sala del sol, con una clase en marcha, el fundador les muestra el estudio a dos nuevos socios; alumnos de distintas edades se ríen sobre los Reformers y una instructora guía la clase",
+  // Negocios en la zona social, nunca dentro del salón ni con una clase (regla de Gerardo, 1-dic).
+  alt: "En la recepción, una socia operadora y un inversor de unos sesenta años revisan una tablet y se ríen mientras la recepcionista les acerca un café; al fondo, tres alumnos salen con sus mats",
 };
 
 export const ecuacion = {

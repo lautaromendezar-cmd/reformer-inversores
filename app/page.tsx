@@ -1,3 +1,4 @@
+import Portada from "@/components/landing/Portada";
 import Hero from "@/components/landing/Hero";
 import Cifras from "@/components/landing/Cifras";
 import Metodo from "@/components/landing/Metodo";
@@ -12,11 +13,12 @@ import Follaje from "@/components/Follaje";
 
 // La landing B2B: los 7 bloques del Documento Maestro (18-nov-2026), en el orden del boceto de
 // Gerardo. Base clara (lino); en oscuro van las cifras, los niveles, la comparativa y el manifiesto.
-//   1 Hero + 4 cifras · 2 Método · 3 Comparativa · 4 Salón, formatos y simulador ·
+//   0 Portada (video del salón + la frase) · 1 Hero + 4 cifras · 2 Método · 3 Comparativa · 4 Salón, formatos y simulador ·
 //   5 Sistema llave en mano · 6 Manifiesto · 7 Territorios + formulario
 export default function Landing() {
   return (
     <>
+      <Portada />
       <Hero />
       <Cifras />
       <Metodo />
