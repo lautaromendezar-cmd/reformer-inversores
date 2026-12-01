@@ -5,7 +5,7 @@
 // - La frase entra palabra por palabra cuando se levanta el preloader.
 // - Al scrollear, el video se acerca apenas y el texto se va antes que la imagen.
 // - Con "reducir movimiento" el video no arranca: queda el cuadro fijo (poster).
-// El video: tres planos de Veo (detalle, coreografía, general) montados en loop. Fuentes y
+// El video: cinco planos de Seedance (detalle, piernas, manos, contraluz, general) en loop. Fuentes y
 // prompts en assets/gen/out/portada-1-dic/; cómo se armó, en ASSETS_TODO.md.
 
 import Link from "next/link";
@@ -71,11 +71,11 @@ export default function Portada() {
         loop
         playsInline
         preload="metadata"
-        poster="/video/portada-cine.jpg"
+        poster="/video/portada-cine2.jpg"
         aria-label={portada.alt}
       >
-        <source media="(max-width: 767px)" src="/video/portada-cine-movil.mp4" type="video/mp4" />
-        <source src="/video/portada-cine.mp4" type="video/mp4" />
+        <source media="(max-width: 767px)" src="/video/portada-cine2-movil.mp4" type="video/mp4" />
+        <source src="/video/portada-cine2.mp4" type="video/mp4" />
       </video>
       {/* Velo: oscurece abajo y a la izquierda, donde va el texto; el sol queda limpio */}
       <div

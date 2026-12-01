@@ -46,20 +46,28 @@ Reemplazan a las de IA con el mismo nombre de archivo: clase llena, recepción, 
 
 ## Video de la portada (1-dic-2026)
 
-`public/video/portada-cine.mp4` (1920×1080, 11,9 s) y `portada-cine-movil.mp4` (720×1280, recorte central del
-mismo montaje), con sus `.jpg` de carga. Tres planos generados con Veo 3.1 fast en Google
-(`generar-google`), 1080p sin audio, a partir de un cuadro inicial cada uno, unidos con fundidos
-de 0,6 s y cerrando sobre el primero para que el loop no salte. Pedido de Lautaro: "tiene que ser
-cine: un plano detalle, una coreografía y un plano más general", como los videos de fosque.com.
+`public/video/portada-cine2.mp4` (1920×1080, 18,3 s, 4,2 MB) y `portada-cine2-movil.mp4` (720×1280,
+recorte del mismo montaje, con un encuadre por plano), más sus `.jpg` de carga.
 
-1. **Detalle** (4 s): resortes y placa del Reformer en foco, alumna y sol desenfocados.
-2. **Coreografía** (6 s): piernas en sincronía, la instructora camina por el pasillo. Cuadro inicial:
-   `assets/img/clase-salon-sol.jpg`.
-3. **General** (6 s): toda la sala estirando de costado hacia el sol.
+Cinco planos de 5 s en **Seedance 2.5** (Higgsfield, 720p sin audio, reescalados a 1080p con
+`bytedance_video_upscale`), cada uno desde un cuadro inicial de Nano Banana Pro, unidos con fundidos
+de 0,5 s y cerrando sobre el primero para que el loop no salte:
 
-Fuentes, cuadros iniciales y prompts: `assets/gen/out/portada-1-dic/` (`PROMPTS.md`).
-Costo: USD 1,88 (dos cuadros con Nano Banana Pro + 16 s de Veo).
+1. **Detalle:** a ras del larguero, «FOSQUE REFORMER» en foco, el carro desliza.
+2. **Piernas:** teleobjetivo, la fila de piernas a ritmo con el sol desenfocado atrás.
+3. **Manos:** tiran y sueltan las correas, cuerdas tensas en primer plano.
+4. **Contraluz de costado:** tres siluetas de espaldas contra el mural de palmas (lado bosque).
+5. **General:** toda la sala estirando hacia el sol, grúa que sube y avanza.
+
+Criterio de Lautaro (1-dic): "tiene que ser cine", como fosque.com y las tomas de KX Pilates:
+movimiento de cámara en todos, ángulos distintos, **desenfoques (85 mm f/1.8), planos sin caras
+que muestren el ritmo de máquinas, piernas y manos**, un contraluz de costado, nadie sentado, y la
+marca del Reformer bien visible. Referencias reales del equipo: `../fosque-reformer/equipo-reformer/`;
+del salón: `../fosque-reformer/FOSQUE REFORMER_ARQUITECTURA (1).pdf` (págs. 45, 46 y 51).
+
+Fuentes, cuadros, scripts y prompts (`cuadros.sh`, `cuadros2.sh`, `videos.sh`):
+`assets/gen/out/portada-1-dic/` (fuera de git). Costo: 192 créditos de Higgsfield (12 de cuadros,
+175 de video, 5 de reescalado). Antes hubo una primera versión con Veo (USD 1,88), descartada.
+
 **Si se cambia el video, cambiarle el nombre al archivo** (los de `public/` se sirven con una semana
 de caché y el navegador sigue mostrando el anterior).
-Pendiente si se quiere mejorar: generar los tres planos en vertical nativo para celular (hoy es un
-recorte y se pierde casi toda la gente de los costados).
