@@ -150,5 +150,5 @@ pantalla tenga video de fondo con una frase, como Studio Pilates y KX Pilates.
   Quedan por revisar con ese criterio los pilares 5 y 6 de Sistema.
 - El header va en claro mientras está sobre el video (`data-sobre-video`, reglas fuera de capas al
   final de `globals.css`).
-- El video son cinco planos de Seedance (detalle con la marca, piernas, manos, contraluz de
-  costado y general) montados en loop: ver `ASSETS_TODO.md`. La versión de celular es un recorte.
+- El video son seis planos de Seedance (logo, general con sol, piernas, cenital, manos y
+  contraluz de costado) montados en loop: ver `ASSETS_TODO.md`. La versión de celular es un recorte.

@@ -46,19 +46,22 @@ Reemplazan a las de IA con el mismo nombre de archivo: clase llena, recepción, 
 
 ## Video de la portada (1-dic-2026)
 
-`public/video/portada-cine3.mp4` (1920×1080, 12,8 s, 2,9 MB) y `portada-cine3-movil.mp4` (720×1280,
+`public/video/portada-cine4.mp4` (1920×1080, 15,3 s, 3,5 MB) y `portada-cine4-movil.mp4` (720×1280,
 recorte del mismo montaje, con un encuadre por plano), más sus `.jpg` de carga.
 
-Cinco planos de 5 s en **Seedance 2.5** (Higgsfield, 720p sin audio, reescalados a 1080p con
-`bytedance_video_upscale`), cada uno desde un cuadro inicial de Nano Banana Pro, montados alternando cerca y lejos,
-con ~2,8 s por plano y fundidos de 0,25 s (pedido de Lautaro: "más dinámico"; orden: logo, general
-con sol, cerca, general, cerca). Orden del montaje: 1, 5, 2, 4, 3 de esta lista:
+Seis planos de **Seedance 2.5** (Higgsfield, 720p sin audio, 5 s, reescalados a 1080p con
+`bytedance_video_upscale`), cada uno desde un cuadro inicial de Nano Banana Pro. Montaje: ~2,8 s
+por plano, fundidos de 0,25 s, alternando cerca y lejos, y cierra sobre el primero para que el
+loop no salte. Orden:
 
-1. **Detalle:** a ras del larguero, «FOSQUE REFORMER» en foco, el carro desliza.
-2. **Piernas:** teleobjetivo, la fila de piernas a ritmo con el sol desenfocado atrás.
-3. **Manos:** tiran y sueltan las correas, cuerdas tensas en primer plano.
-4. **Contraluz de costado:** tres siluetas de espaldas contra el mural de palmas (lado bosque).
-5. **General:** toda la sala estirando hacia el sol, grúa que sube y avanza.
+1. **Logo:** a ras del larguero, «FOSQUE REFORMER» en foco, el carro desliza.
+2. **General con sol:** toda la sala estirando, grúa que sube y avanza.
+3. **Piernas:** teleobjetivo, la fila a ritmo con el sol desenfocado atrás.
+4. **Cenital:** las dos filas en plancha vistas desde arriba. Seedance NO hizo el movimiento de
+   cámara pedido: el descenso y el giro (9°, zoom 1,04 a 1,34) se agregaron en edición con ffmpeg
+   (`hd/g-cenital-mov.mp4`); en un plano cenital no se nota la diferencia.
+5. **Manos:** tiran y sueltan las correas, cuerdas tensas en primer plano.
+6. **Contraluz de costado:** tres siluetas de espaldas contra el mural de palmas (lado bosque).
 
 Criterio de Lautaro (1-dic): "tiene que ser cine", como fosque.com y las tomas de KX Pilates:
 movimiento de cámara en todos, ángulos distintos, **desenfoques (85 mm f/1.8), planos sin caras
@@ -67,8 +70,8 @@ marca del Reformer bien visible. Referencias reales del equipo: `../fosque-refor
 del salón: `../fosque-reformer/FOSQUE REFORMER_ARQUITECTURA (1).pdf` (págs. 45, 46 y 51).
 
 Fuentes, cuadros, scripts y prompts (`cuadros.sh`, `cuadros2.sh`, `videos.sh`):
-`assets/gen/out/portada-1-dic/` (fuera de git). Costo: 192 créditos de Higgsfield (12 de cuadros,
-175 de video, 5 de reescalado). Antes hubo una primera versión con Veo (USD 1,88), descartada.
+`assets/gen/out/portada-1-dic/` (fuera de git). Costo: 240 créditos de Higgsfield (24 de cuadros,
+210 de video, 6 de reescalado). Antes hubo una primera versión con Veo (USD 1,88), descartada.
 
 **Si se cambia el video, cambiarle el nombre al archivo** (los de `public/` se sirven con una semana
 de caché y el navegador sigue mostrando el anterior).
