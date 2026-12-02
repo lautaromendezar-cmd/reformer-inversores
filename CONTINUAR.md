@@ -37,6 +37,9 @@ Todo lo de abajo está **publicado** en https://fosque-reformer-franquicias.verc
   Fosque (creado por Gerardo Fosque)», «Reformers» por «camas», «Inversión» por «CAPEX», cifras
   nuevas, sumar «Ecuación Financiera Inteligente» y «Nuestro propósito» (boceto en
   `material-22-nov/boceto-1-dic/`), y sacar o dejar las secciones según diga.
+- **Para revertir cuando Gerardo apruebe:** el preloader sale en cada carga (`PRELOADER_SIEMPRE = true`
+  en `app/layout.tsx`). Lautaro pidió dejarlo así sólo mientras se revisa; después va en `false`
+  (una vez por sesión).
 - **Sin hacer:** fotos de los pilares 5 y 6 de Sistema (muestran negocios dentro del salón, que él
   pidió no mezclar); video vertical nativo para celular (hoy es recorte); la imagen para compartir
   (OG) sigue con el titular y la foto viejos.

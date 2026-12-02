@@ -13,6 +13,10 @@ const baloo = Baloo_Bhaijaan_2({ subsets: ["latin"], weight: ["600"], variable: 
 // Figtree en cuerpo, interfaz y cifras (tabular-nums).
 const figtree = Figtree({ subsets: ["latin"], weight: ["400", "600"], variable: "--font-figtree", display: "swap" });
 
+// EN REVISIÓN (1-dic-2026): el preloader sale en CADA carga, para que Gerardo pueda verlo más de
+// una vez. Lautaro pidió volverlo a "una vez por sesión" cuando lo apruebe: poner `false`.
+const PRELOADER_SIEMPRE = true;
+
 // Bajo NDA: no se indexa hasta que NEXT_PUBLIC_ALLOW_INDEXING sea "true".
 const indexar = process.env.NEXT_PUBLIC_ALLOW_INDEXING === "true";
 
@@ -49,7 +53,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <script
           dangerouslySetInnerHTML={{
             __html:
-              "try{var h=document.documentElement;if(!sessionStorage.getItem('frp-visto')){h.classList.add('precargando');window.__precargaRespaldo=setTimeout(function(){h.classList.remove('precargando')},6000)}if(location.pathname==='/'&&!matchMedia('(prefers-reduced-motion: reduce)').matches){h.classList.add('entrada');setTimeout(function(){h.classList.remove('entrada')},7000)}}catch(e){}",
+              `try{var h=document.documentElement;if(${PRELOADER_SIEMPRE}||!sessionStorage.getItem('frp-visto')){h.classList.add('precargando');window.__precargaRespaldo=setTimeout(function(){h.classList.remove('precargando')},6000)}if(location.pathname==='/'&&!matchMedia('(prefers-reduced-motion: reduce)').matches){h.classList.add('entrada');setTimeout(function(){h.classList.remove('entrada')},7000)}}catch(e){}`,
           }}
         />
       </head>
