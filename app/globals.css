@@ -362,8 +362,9 @@ html.motor-listo [data-foto]:not(.revelado) {
   z-index: 90;
   display: none;
   place-items: center;
-  background: var(--color-lino);
-  color: var(--color-noche);
+  overflow: hidden;
+  background: var(--color-noche);
+  color: var(--color-hueso);
 }
 html.precargando .precarga {
   display: grid;
@@ -373,10 +374,62 @@ html.precargando body {
 }
 .precarga-linea {
   height: 2px;
-  width: min(14rem, 50vw);
+  width: min(15rem, 52vw);
   background: linear-gradient(90deg, var(--color-magenta), var(--color-coral), var(--color-naranja), var(--color-ambar));
   transform-origin: left;
   transform: scaleX(0);
+}
+/* El follaje y el sol respiran al mismo compás mientras carga */
+.precarga-respira {
+  animation: precarga-respira 2.4s ease-in-out infinite alternate;
+}
+.precarga-sol {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 46vmin;
+  height: 46vmin;
+  margin: -23vmin 0 0 -23vmin;
+  will-change: transform, opacity;
+}
+.precarga-late {
+  background: radial-gradient(circle, rgb(255 217 160 / 0.95) 0%, rgb(244 169 80 / 0.55) 34%, rgb(244 169 80 / 0.16) 58%, transparent 72%);
+  filter: blur(6px);
+  animation: precarga-late 2.4s ease-in-out infinite alternate;
+}
+.precarga-banda {
+  position: absolute;
+  inset-inline: 0;
+  height: 9vh;
+  background: #000;
+}
+@keyframes precarga-respira {
+  from {
+    transform: scale(1);
+    opacity: 0.72;
+  }
+  to {
+    transform: scale(1.07);
+    opacity: 1;
+  }
+}
+@keyframes precarga-late {
+  from {
+    transform: scale(0.9);
+    opacity: 0.78;
+  }
+  to {
+    transform: scale(1.06);
+    opacity: 1;
+  }
+}
+
+/* La entrada de la portada: hasta que Portada.tsx toma el control, el header y el texto no se ven
+   (así no parpadean antes de animarse). La clase `entrada` la pone el script inline del <head>
+   sólo en la landing y sin "reducir movimiento"; tiene su propio respaldo por tiempo. */
+html.entrada header > div > *,
+html.entrada [data-portada-texto] {
+  opacity: 0;
 }
 
 /* ---------- Cortina entre páginas (app/template.tsx) ---------- */

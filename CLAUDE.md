@@ -152,3 +152,24 @@ pantalla tenga video de fondo con una frase, como Studio Pilates y KX Pilates.
   final de `globals.css`).
 - El video son seis planos de Seedance (logo, general con sol, piernas, cenital, manos y
   contraluz de costado) montados en loop: ver `ASSETS_TODO.md`. La versión de celular es un recorte.
+
+## Preloader de cine y entrada por momentos (1-dic-2026)
+
+Pedido de Lautaro: preloader "más cine", con el fondo de formas respirando, y que en la portada
+entre todo por momentos, no sólo el texto.
+
+- **Preloader (`components/Precarga.tsx`, ~3,8 s, sólo la primera visita de la sesión):** fondo
+  noche con dos `Follaje` oscuros que respiran, bandas de cine, un sol que late detrás del isotipo,
+  línea tricolor y contador. Salida: las bandas se abren, el sol crece hasta llenar la pantalla de
+  luz y esa luz se disuelve sobre el video. Al terminar la capa se desmonta. Para volver a verlo:
+  pestaña nueva o ventana privada (`sessionStorage` `frp-visto`).
+- **La luz desemboca en el plano del sol:** en la primera visita `Portada` salta el video al
+  segundo 2,6 (`PLANO_DEL_SOL`). **Si se rearma el montaje, actualizar ese número.**
+- **Entrada de la portada (`Portada.tsx`):** video sobreexpuesto que se asienta → etiqueta →
+  pregunta → pausa → remate «Es ser dueño de uno.» → cae el menú (marca, cápsula, ítems) → botones.
+- **Clase `entrada` en `<html>`:** la pone el script inline de `layout.tsx` (sólo en `/` y sin
+  "reducir movimiento") y oculta header y texto hasta que `Portada` toma el control; así no
+  parpadean antes de animarse. Respaldo por tiempo: 7 s. El header se anima desde `Portada` aunque
+  no sea hijo suyo, y se limpia al desmontar (probado yendo a `/legal`).
+- Verificado con capturas a intervalos en 1440 y 390: primera visita, recarga y `/legal`.
+

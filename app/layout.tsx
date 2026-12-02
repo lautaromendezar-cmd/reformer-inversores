@@ -43,11 +43,13 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
     <html lang="es" className={`${baloo.variable} ${figtree.variable}`} suppressHydrationWarning>
       <head>
         {/* Preloader sólo en la primera visita de la sesión. Inline y sin type=module: corre
-            siempre, antes del primer pintado. Respaldo: si el JS no llega, se levanta a los 3 s. */}
+            siempre, antes del primer pintado. Respaldo: si el JS no llega, se levanta a los 6 s.
+            También marca `entrada` en la landing: oculta header y texto de la portada hasta que
+            Portada.tsx los anima (respaldo a los 7 s). */}
         <script
           dangerouslySetInnerHTML={{
             __html:
-              "try{if(!sessionStorage.getItem('frp-visto')){document.documentElement.classList.add('precargando');window.__precargaRespaldo=setTimeout(function(){document.documentElement.classList.remove('precargando')},3000)}}catch(e){}",
+              "try{var h=document.documentElement;if(!sessionStorage.getItem('frp-visto')){h.classList.add('precargando');window.__precargaRespaldo=setTimeout(function(){h.classList.remove('precargando')},6000)}if(location.pathname==='/'&&!matchMedia('(prefers-reduced-motion: reduce)').matches){h.classList.add('entrada');setTimeout(function(){h.classList.remove('entrada')},7000)}}catch(e){}",
           }}
         />
       </head>
