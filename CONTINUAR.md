@@ -22,7 +22,7 @@ vercel deploy --prod --yes --scope lautaro-mendez-s-projects \
 
 Sin las variables, `--prod` pisa el sitio viejo de Partners.
 
-## 2-dic-2026 · Devolución de Gerardo aplicada (SIN commit ni deploy: falta el OK de Lautaro)
+## 2-dic-2026 · Devolución de Gerardo aplicada y PUBLICADA (página y video nuevo)
 
 Gerardo contestó con un audio, 3 videos sobre la página y 9 sobre el PDF de 8 preguntas. Todo
 desgrabado y cruzado en `material-22-nov/devolucion-2-dic/_analisis/ANALISIS.md`. También mandó 17
@@ -49,9 +49,10 @@ Pagó los USD 150 de imágenes.
 
 **Falta:**
 
-- **Video de portada**: menos pies (o más corto), una sonrisa al inicio, sin canas en el cenital y
-  el panel verde liso. Es Seedance: mostrarle los cuadros iniciales a Lautaro antes de gastar.
-- OK de Lautaro → commit, push y deploy (comando abajo). Después, que lo vea Gerardo.
+- Que Gerardo vea la versión publicada y conteste el resumen que le mandó Lautaro el 2-dic.
+- Video de portada v5 publicado (`portada-cine5`): logo corto, sonrisa, general sin canas, manos sin
+  cenefa, cenital, contraluz recortado. La sonrisa es suave y dura poco: si la pide más marcada, otro
+  plano. Ver `ASSETS_TODO.md`.
 - Dudas chicas: el título de Arquitectura (él dijo "diseño, experiencia y productividad, por ahí");
   la comparativa conserva su título (lo aprobó en video) aunque el boceto trae otro.
 - Sigue de antes: WhatsApp y mail reales, `PRELOADER_SIEMPRE`, pilares 5 y 6, video vertical.

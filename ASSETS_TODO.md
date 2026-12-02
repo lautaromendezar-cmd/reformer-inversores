@@ -44,7 +44,25 @@ autorización de Artagaveytia-Mantel antes de publicar.
 ### 3. Fotos reales (cuando exista la primera sede)
 Reemplazan a las de IA con el mismo nombre de archivo: clase llena, recepción, equipo de la sede.
 
-## Video de la portada (1-dic-2026)
+## Video de la portada, versión 5 (2-dic-2026) — la que está publicada
+
+`public/video/portada-cine5.mp4` (1920×1080, 13,7 s) y `portada-cine5-movil.mp4`. Cambios por la
+devolución de Gerardo (menos pies, una sonrisa al inicio, sin canas, sin "cenefa" ni madera):
+
+1. **Logo** (el de antes): 1,75 s y recortado (zoom 1,24) para que los pies pesen menos.
+2. **Sonrisa** (nuevo): mujer de unos 38, pelo oscuro, tirando las correas con el sol atrás. El clip
+   tiene un destello fuerte entre 1 y 2 s: se usan los últimos 2 s.
+3. **General** (rehecho sin canas): la primera versión pedía cambiar de lado y cada uno terminaba
+   haciendo algo distinto; la buena pide que SOSTENGAN la pose y sólo respiren.
+4. **Manos** (rehecho): manos jóvenes y panel verde liso (antes había un cielorraso curvo con plantas).
+5. **Cenital** (rehecho con pelo oscuro): el descenso y el giro, en edición.
+6. **Contraluz** (el de antes): zoom 1,2 para dejar afuera los postes de madera.
+
+Cuadros, prompts y montaje: `assets/gen/out/portada-2-dic/` (`cuadros.py`, `videos.py`, `montaje.py`).
+Planos de 4 s a 720p: 28 créditos cada uno; **el reescalado a 1080p costó bastante más de lo
+previsto** (toda la tanda, ~187 créditos). `PLANO_DEL_SOL` en `Portada.tsx` quedó en 1,9.
+
+## Video de la portada, versión 4 (1-dic-2026) — reemplazada
 
 `public/video/portada-cine4.mp4` (1920×1080, 15,3 s, 3,5 MB) y `portada-cine4-movil.mp4` (720×1280,
 recorte del mismo montaje, con un encuadre por plano), más sus `.jpg` de carga.

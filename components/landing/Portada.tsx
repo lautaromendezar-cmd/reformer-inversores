@@ -46,7 +46,7 @@ export default function Portada() {
     let vivo = true;
     // Primera visita (con preloader): su luz tiene que desembocar en el plano general del sol
     const conPreloader = html.classList.contains("precargando");
-    const PLANO_DEL_SOL = 2.6; // segundo del video donde ya entró ese plano (ver ASSETS_TODO.md)
+    const PLANO_DEL_SOL = 1.9; // segundo del video donde ya entró ese plano (ver ASSETS_TODO.md)
     // El header vive fuera de esta sección (app/layout.tsx): se anima desde acá y se limpia al salir
     const barra = gsap.utils.toArray<HTMLElement>("header > div > *");
     const items = gsap.utils.toArray<HTMLElement>("header nav li, header nav > a");
@@ -125,11 +125,11 @@ export default function Portada() {
           loop
           playsInline
           preload="metadata"
-          poster="/video/portada-cine4.jpg"
+          poster="/video/portada-cine5.jpg"
           aria-label={portada.alt}
         >
-          <source media="(max-width: 767px)" src="/video/portada-cine4-movil.mp4" type="video/mp4" />
-          <source src="/video/portada-cine4.mp4" type="video/mp4" />
+          <source media="(max-width: 767px)" src="/video/portada-cine5-movil.mp4" type="video/mp4" />
+          <source src="/video/portada-cine5.mp4" type="video/mp4" />
         </video>
       </div>
       {/* Velo: oscurece abajo y a la izquierda, donde va el texto; el sol queda limpio */}
