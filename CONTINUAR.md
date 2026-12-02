@@ -24,8 +24,8 @@ Sin las variables, `--prod` pisa el sitio viejo de Partners.
 
 ## 1-dic-2026
 
-- **Portada con video** hecha y pusheada (ver `CLAUDE.md` y `ASSETS_TODO.md`): tres planos de Veo
-  en la sala del sol. **Falta el OK de Lautaro para publicarla** en la dirección que ve Gerardo.
+- **Portada con video PUBLICADA el 1-dic** en https://fosque-reformer-franquicias.vercel.app (ver
+  `CLAUDE.md` y `ASSETS_TODO.md`): seis planos de Seedance en la sala del sol. Falta que Gerardo la vea.
 - **Boceto nuevo de Gerardo** (`material-22-nov/boceto-1-dic/`): cambia textos (voseo), cifras y
   saca secciones. Se le mandó un PDF de 8 preguntas (`material-22-nov/decisiones-1-dic/`).
   **No tocar el resto del copy hasta que conteste.**
