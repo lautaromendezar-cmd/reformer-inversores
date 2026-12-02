@@ -22,14 +22,25 @@ vercel deploy --prod --yes --scope lautaro-mendez-s-projects \
 
 Sin las variables, `--prod` pisa el sitio viejo de Partners.
 
-## 1-dic-2026
+## 1-dic-2026 (cierre de sesión)
 
-- **Portada con video PUBLICADA el 1-dic** en https://fosque-reformer-franquicias.vercel.app (ver
-  `CLAUDE.md` y `ASSETS_TODO.md`): seis planos de Seedance en la sala del sol. Falta que Gerardo la vea.
-- **Boceto nuevo de Gerardo** (`material-22-nov/boceto-1-dic/`): cambia textos (voseo), cifras y
-  saca secciones. Se le mandó un PDF de 8 preguntas (`material-22-nov/decisiones-1-dic/`).
-  **No tocar el resto del copy hasta que conteste.**
-- Revisar las fotos de los pilares 5 y 6 de Sistema: negocios dentro del salón, que él no quiere.
+Todo lo de abajo está **publicado** en https://fosque-reformer-franquicias.vercel.app y pusheado.
+
+- **Portada con video** (seis planos de Seedance), **preloader de cine** (palmas que respiran, sin
+  sol ni bandas) y **entrada por momentos**; la sección 2 tiene un tramo quieto para leer. Ver
+  `CLAUDE.md` y `ASSETS_TODO.md`.
+- **Esperando a Gerardo:** que conteste el PDF de 8 preguntas
+  (`material-22-nov/decisiones-1-dic/Fosque Reformer - Que dejamos y que sacamos.pdf`): qué
+  secciones quedan (salón, 4 ventajas, simulador, territorios, frase del manifiesto, aviso legal) y
+  dos números (inversión máxima 250 o 270 mil; +50-80 % o +40-65 %).
+- **Cuando conteste, hacer todo de una vez en `content/landing.ts`:** pasar el copy a voseo, «Método
+  Fosque (creado por Gerardo Fosque)», «Reformers» por «camas», «Inversión» por «CAPEX», cifras
+  nuevas, sumar «Ecuación Financiera Inteligente» y «Nuestro propósito» (boceto en
+  `material-22-nov/boceto-1-dic/`), y sacar o dejar las secciones según diga.
+- **Sin hacer:** fotos de los pilares 5 y 6 de Sistema (muestran negocios dentro del salón, que él
+  pidió no mezclar); video vertical nativo para celular (hoy es recorte); la imagen para compartir
+  (OG) sigue con el titular y la foto viejos.
+- **Saldos:** Higgsfield ~14 créditos; Google USD 3,00 de 5 en diciembre.
 
 ## Pendientes
 
