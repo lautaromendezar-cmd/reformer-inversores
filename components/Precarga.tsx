@@ -4,7 +4,7 @@
 // decide si se muestra (clase `precargando`) y tiene su propio respaldo por si esto no corre.
 //
 // La idea: una sala a oscuras antes de la película. Fondo noche con el Follaje (las mismas sombras
-// de palmas de las secciones) respirando, dos bandas de cine arriba y abajo, y en el centro un sol
+// de palmas de las secciones) respirando, y en el centro un sol
 // tibio que late detrás del isotipo mientras la línea tricolor y el contador cargan.
 // La salida es la transición a la película: la marca se va, el sol crece hasta llenar la pantalla
 // de luz y esa luz se disuelve sobre el video de la portada, que arranca sobreexpuesto y se asienta
@@ -58,8 +58,7 @@ export default function Precarga() {
 
     const tl = gsap.timeline({ onComplete: terminar });
     tl
-      // 1 · Se arma la sala: bandas, follaje y el sol
-      .fromTo("[data-precarga-banda]", { scaleY: 0 }, { scaleY: 1, duration: 0.7, ease: "power3.out", stagger: 0.05 }, 0)
+      // 1 · Se arma la sala: el follaje y el sol
       .fromTo(q("[data-precarga-follaje]"), { opacity: 0, scale: 1.12 }, { opacity: 1, scale: 1, duration: 1.4, ease: "power2.out" }, 0)
       .fromTo(q("[data-precarga-sol]"), { opacity: 0, scale: 0.35 }, { opacity: 1, scale: 1, duration: 1.3, ease: "expo.out" }, 0.1)
       // 2 · La marca entra enfocando, y carga
@@ -71,8 +70,6 @@ export default function Precarga() {
       .to(q("[data-precarga-marca]"), { opacity: 0, y: -18, filter: "blur(10px)", duration: 0.4, ease: "power2.in" }, 2.05)
       .to(q("[data-precarga-sol]"), { scale: 9, duration: 0.95, ease: "power3.in" }, 2.1)
       .to(q("[data-precarga-follaje]"), { opacity: 0, scale: 1.2, duration: 0.8, ease: "power2.in" }, 2.15)
-      // las bandas se abren mientras el sol crece: al disolver, la pantalla ya es luz pareja
-      .to("[data-precarga-banda]", { scaleY: 0, duration: 0.75, ease: "power3.inOut" }, 2.1)
       .to(q("[data-precarga-luz]"), { opacity: 1, duration: 0.5, ease: "power2.in" }, 2.55)
       // 4 · La luz se disuelve sobre el video
       .call(avisarPrecargaLista, undefined, 2.95)
@@ -114,9 +111,6 @@ export default function Precarga() {
         </div>
       </div>
 
-      {/* Bandas de cine */}
-      <div data-precarga-banda className="precarga-banda top-0 origin-top" />
-      <div data-precarga-banda className="precarga-banda bottom-0 origin-bottom" />
     </div>
   );
 }

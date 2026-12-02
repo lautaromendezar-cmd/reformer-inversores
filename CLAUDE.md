@@ -159,8 +159,8 @@ Pedido de Lautaro: preloader "más cine", con el fondo de formas respirando, y q
 entre todo por momentos, no sólo el texto.
 
 - **Preloader (`components/Precarga.tsx`, ~3,8 s, sólo la primera visita de la sesión):** fondo
-  noche con dos `Follaje` oscuros que respiran, bandas de cine, un sol que late detrás del isotipo,
-  línea tricolor y contador. Salida: las bandas se abren, el sol crece hasta llenar la pantalla de
+  noche con dos `Follaje` oscuros que respiran, un sol que late detrás del isotipo, línea tricolor
+  y contador (las bandas negras de cine se probaron y Lautaro las sacó). Salida: el sol crece hasta llenar la pantalla de
   luz y esa luz se disuelve sobre el video. Al terminar la capa se desmonta. Para volver a verlo:
   pestaña nueva o ventana privada (`sessionStorage` `frp-visto`).
 - **La luz desemboca en el plano del sol:** en la primera visita `Portada` salta el video al

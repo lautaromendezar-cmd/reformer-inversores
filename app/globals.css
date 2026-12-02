@@ -397,12 +397,6 @@ html.precargando body {
   filter: blur(6px);
   animation: precarga-late 2.4s ease-in-out infinite alternate;
 }
-.precarga-banda {
-  position: absolute;
-  inset-inline: 0;
-  height: 9vh;
-  background: #000;
-}
 @keyframes precarga-respira {
   from {
     transform: scale(1);
