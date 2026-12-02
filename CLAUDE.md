@@ -45,7 +45,8 @@ territorios. Es fondo: no subir opacidades ni bajar el desenfoque hasta que comp
 - **Header:** marca sola a la izquierda, cápsula con los ítems numerados y el botón a la derecha.
 - **Hero en dos tiempos:** la primera pantalla es sólo el mensaje sobre el follaje (el titular de
   Gerardo entero, en dos jerarquías; las palabras reaccionan al cursor y "15"/"25" cuentan). Al
-  scrollear, escenario `sticky` en una pista de 300svh: el mensaje se va y la foto, que arranca
+  scrollear, escenario `sticky` en una pista de 370svh (los primeros 70svh son un tramo quieto para
+  leer, `LEER` en `Hero.tsx`: como ahora se llega scrolleando, sin eso la foto tapaba el texto): el mensaje se va y la foto, que arranca
   oculta, se abre hasta pantalla completa; al final entra la Ecuación Financiera. Sin JS queda en
   fila. La foto es vertical en mobile: por eso `sizes` pide 400vw (si no, se ve borrosa).
 

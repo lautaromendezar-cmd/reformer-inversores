@@ -749,7 +749,7 @@ html.entrada [data-portada-texto] {
 
 /* ---------- Hero (components/landing/Hero.tsx) ----------
    Sin JS (o con "reducir movimiento"): el mensaje a pantalla completa y, debajo, la foto.
-   Con .hero-vivo: la pista mide 300svh y el escenario queda fijo; la foto arranca oculta y se
+   Con .hero-vivo: la pista mide 370svh y el escenario queda fijo; la foto arranca oculta y se
    abre sobre el mensaje a medida que se scrollea (lo maneja GSAP). */
 .hero-escenario {
   position: relative;
@@ -762,7 +762,7 @@ html.entrada [data-portada-texto] {
   border-radius: 1.75rem;
 }
 .hero-vivo .hero-pista {
-  height: 300svh;
+  height: 370svh; /* 70svh quietos para leer el mensaje + 200svh de transición a la foto */
 }
 .hero-vivo .hero-escenario {
   position: sticky;

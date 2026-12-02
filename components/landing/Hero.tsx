@@ -5,7 +5,8 @@
 //    scroll (ya no con el preloader: dejó de ser la primera pantalla). El titular entra
 //    palabra por palabra; "15" y "25" cuentan; después las palabras reaccionan al cursor (se
 //    despegan y se tiñen de ámbar cuando pasa cerca).
-// 2) Al scrollear, el escenario queda fijo: el mensaje se va por renglones y la foto, que estaba
+// 2) Al scrollear, el escenario queda fijo: primero un tramo quieto para leer, después el
+//    mensaje se va por renglones y la foto, que estaba
 //    oculta, se abre desde abajo hasta ocupar toda la pantalla; recién ahí entra la tarjeta de la
 //    Ecuación Financiera, fila por fila.
 // Es `position: sticky` + un timeline con scrub (no pin de GSAP). Sin JS o con "reducir
@@ -114,22 +115,26 @@ export default function Hero() {
       }
 
       // ---------- 2) El scroll: del mensaje a la foto ----------
+      // Como a esta pantalla se llega scrolleando, primero hay un tramo quieto (LEER): el mensaje
+      // queda fijo y entero para leerlo, y recién después se va y se abre la foto. Ese tramo es
+      // parte de la pista (370svh en globals.css: 70svh de lectura + 200svh de transición).
+      const LEER = 0.32; // en unidades del timeline; el resto dura ~0,9
       const filas = gsap.utils.toArray<HTMLElement>("[data-hero-fila]");
       gsap
         .timeline({ defaults: { ease: "none" }, scrollTrigger: { trigger: "[data-hero-pista]", start: "top top", end: "bottom bottom", scrub: 0.6 } })
         // el mensaje se va por partes, cada una a su ritmo
-        .to("[data-hero-sale='1']", { y: -70, opacity: 0, duration: 0.12 }, 0) // la etiqueta sale primero: no se cruza con el titular
-        .to("[data-hero-sale='2']", { yPercent: -55, opacity: 0, duration: 0.34 }, 0.02)
-        .to("[data-hero-sale='3']", { yPercent: -90, opacity: 0, duration: 0.3 }, 0.05)
+        .to("[data-hero-sale='1']", { y: -70, opacity: 0, duration: 0.12 }, LEER) // la etiqueta sale primero: no se cruza con el titular
+        .to("[data-hero-sale='2']", { yPercent: -55, opacity: 0, duration: 0.34 }, LEER + 0.02)
+        .to("[data-hero-sale='3']", { yPercent: -90, opacity: 0, duration: 0.3 }, LEER + 0.05)
         // la foto se abre: oculta → ventana → pantalla completa
         // (mismas unidades en los tres estados: si no, GSAP no puede interpolar el recorte)
-        .fromTo("[data-hero-foto]", { clipPath: "inset(100% 22% 0% 22% round 32px)" }, { clipPath: "inset(12% 6% 12% 6% round 32px)", duration: 0.36, ease: "power1.out" }, 0.04)
-        .to("[data-hero-foto]", { clipPath: "inset(0% 0% 0% 0% round 0px)", duration: 0.24, ease: "power1.inOut" }, 0.4)
-        .fromTo("[data-hero-foto] img", { scale: 1.35 }, { scale: 1, duration: 0.64 }, 0)
+        .fromTo("[data-hero-foto]", { clipPath: "inset(100% 22% 0% 22% round 32px)" }, { clipPath: "inset(12% 6% 12% 6% round 32px)", duration: 0.36, ease: "power1.out" }, LEER + 0.04)
+        .to("[data-hero-foto]", { clipPath: "inset(0% 0% 0% 0% round 0px)", duration: 0.24, ease: "power1.inOut" }, LEER + 0.4)
+        .fromTo("[data-hero-foto] img", { scale: 1.35 }, { scale: 1, duration: 0.64 }, LEER)
         // y recién entonces, la Ecuación Financiera
-        .fromTo("[data-hero-velo]", { opacity: 0 }, { opacity: 1, duration: 0.16 }, 0.58)
-        .fromTo("[data-hero-tarjeta]", { xPercent: -14, opacity: 0 }, { xPercent: 0, opacity: 1, duration: 0.18, ease: "power2.out" }, 0.62)
-        .fromTo(filas, { x: 28, opacity: 0 }, { x: 0, opacity: 1, duration: 0.1, stagger: 0.035, ease: "power2.out" }, 0.7);
+        .fromTo("[data-hero-velo]", { opacity: 0 }, { opacity: 1, duration: 0.16 }, LEER + 0.58)
+        .fromTo("[data-hero-tarjeta]", { xPercent: -14, opacity: 0 }, { xPercent: 0, opacity: 1, duration: 0.18, ease: "power2.out" }, LEER + 0.62)
+        .fromTo(filas, { x: 28, opacity: 0 }, { x: 0, opacity: 1, duration: 0.1, stagger: 0.035, ease: "power2.out" }, LEER + 0.7);
     }, el);
 
     return () => {
