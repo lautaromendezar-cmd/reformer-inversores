@@ -71,11 +71,11 @@ export default function Portada() {
         loop
         playsInline
         preload="metadata"
-        poster="/video/portada-cine2.jpg"
+        poster="/video/portada-cine3.jpg"
         aria-label={portada.alt}
       >
-        <source media="(max-width: 767px)" src="/video/portada-cine2-movil.mp4" type="video/mp4" />
-        <source src="/video/portada-cine2.mp4" type="video/mp4" />
+        <source media="(max-width: 767px)" src="/video/portada-cine3-movil.mp4" type="video/mp4" />
+        <source src="/video/portada-cine3.mp4" type="video/mp4" />
       </video>
       {/* Velo: oscurece abajo y a la izquierda, donde va el texto; el sol queda limpio */}
       <div

@@ -46,12 +46,13 @@ Reemplazan a las de IA con el mismo nombre de archivo: clase llena, recepción, 
 
 ## Video de la portada (1-dic-2026)
 
-`public/video/portada-cine2.mp4` (1920×1080, 18,3 s, 4,2 MB) y `portada-cine2-movil.mp4` (720×1280,
+`public/video/portada-cine3.mp4` (1920×1080, 12,8 s, 2,9 MB) y `portada-cine3-movil.mp4` (720×1280,
 recorte del mismo montaje, con un encuadre por plano), más sus `.jpg` de carga.
 
 Cinco planos de 5 s en **Seedance 2.5** (Higgsfield, 720p sin audio, reescalados a 1080p con
-`bytedance_video_upscale`), cada uno desde un cuadro inicial de Nano Banana Pro, unidos con fundidos
-de 0,5 s y cerrando sobre el primero para que el loop no salte:
+`bytedance_video_upscale`), cada uno desde un cuadro inicial de Nano Banana Pro, montados alternando cerca y lejos,
+con ~2,8 s por plano y fundidos de 0,25 s (pedido de Lautaro: "más dinámico"; orden: logo, general
+con sol, cerca, general, cerca). Orden del montaje: 1, 5, 2, 4, 3 de esta lista:
 
 1. **Detalle:** a ras del larguero, «FOSQUE REFORMER» en foco, el carro desliza.
 2. **Piernas:** teleobjetivo, la fila de piernas a ritmo con el sol desenfocado atrás.
