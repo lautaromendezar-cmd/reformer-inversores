@@ -5,20 +5,20 @@ import { z } from "zod";
 export const zonas = ["CABA", "GBA Norte / Oeste / Sur", "Córdoba", "Rosario", "Mendoza", "Montevideo", "Punta del Este", "Otra zona (Argentina / Uruguay / LATAM)"] as const;
 export const perfiles = ["Inversor Único (con Socio Operador dedicado)", "Dueño / Operador (Gastronómico, Hotelero o Empresario)", "Grupo de Inversores"] as const;
 export const capitales = [
-  "USD 125.000 – 175.000 (Formato Boutique Compacta · 15-18 Reformers)",
-  "USD 180.000 – 250.000 (Formato Boutique Flagship · 20-25 Reformers)",
-  "Más de USD 250.000 (Desarrollo Multi-Unidad / Master)",
+  "USD 125.000 – 180.000 (Formato Boutique Compacta · 15-19 Reformers)",
+  "USD 190.000 – 270.000 (Formato Boutique Flagship · 20-25 Reformers)",
+  "Más de USD 270.000 (Desarrollo Multi-Unidad / Master)",
 ] as const;
 
 const texto = (max: number) => z.string().trim().max(max);
 
 export const esquemaLead = z.object({
-  nombre: texto(120).min(2, "Escribe tu nombre y apellido."),
-  whatsapp: texto(40).regex(/^[+\d][\d\s().-]{6,}$/, "Revisa el número (con código de área)."),
-  email: z.string().trim().pipe(z.email("Revisa el email.")),
-  zona: z.enum(zonas, { message: "Selecciona una zona." }),
-  perfil: z.enum(perfiles, { message: "Selecciona tu perfil." }),
-  capital: z.enum(capitales, { message: "Selecciona un rango de inversión." }),
+  nombre: texto(120).min(2, "Escribí tu nombre y apellido."),
+  whatsapp: texto(40).regex(/^[+\d][\d\s().-]{6,}$/, "Revisá el número (con código de área)."),
+  email: z.string().trim().pipe(z.email("Revisá el email.")),
+  zona: z.enum(zonas, { message: "Seleccioná una zona." }),
+  perfil: z.enum(perfiles, { message: "Seleccioná tu perfil." }),
+  capital: z.enum(capitales, { message: "Seleccioná un rango de inversión." }),
   // Si llegó desde el simulador: cuántas camas tenía configuradas.
   camas: z.number().int().min(15).max(25).optional(),
   origen: texto(40).default("sitio"),

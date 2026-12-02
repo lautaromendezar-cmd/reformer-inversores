@@ -174,3 +174,17 @@ entre todo por momentos, no sólo el texto.
   no sea hijo suyo, y se limpia al desmontar (probado yendo a `/legal`).
 - Verificado con capturas a intervalos en 1440 y 390: primera visita, recarga y `/legal`.
 
+
+## Devolución del 2-dic-2026
+
+- **Copy en voseo** y con las palabras de Gerardo: «Método Fosque (creado por Gerardo Fosque)»,
+  «Reformers» (no «camas»), «Inversión» (no «CAPEX»), «productividad por clase» (no facturación).
+- **Gente de las fotos: 30 a 50 años, pelo oscuro, casi sin canas, sonrisas naturales.** Reemplaza
+  el criterio del 23-nov (edades variadas con canas). La sala no lleva madera: el mural verde es
+  un panel liso. Los Reformers, como en `assets/img/render-salon.jpg`, con la marca en el riel.
+- **Los renders de Gerardo mandan sobre el manual de marca** (`render-*.jpg`).
+- **Manifiesto:** el mural va en un contenedor `sticky` con margen negativo y el texto le pasa por
+  encima; cada frase crece con el scroll y cambia el paisaje (`[data-mural-paisaje]`). Es el cuarto
+  tramo largo de la página, pedido por él.
+- **Ventajas:** una imagen por tarjeta (`fotos.ventajas`), cambia cuando la tarjeta cruza el 40% de
+  la pantalla.

@@ -22,6 +22,40 @@ vercel deploy --prod --yes --scope lautaro-mendez-s-projects \
 
 Sin las variables, `--prod` pisa el sitio viejo de Partners.
 
+## 2-dic-2026 · Devolución de Gerardo aplicada (SIN commit ni deploy: falta el OK de Lautaro)
+
+Gerardo contestó con un audio, 3 videos sobre la página y 9 sobre el PDF de 8 preguntas. Todo
+desgrabado y cruzado en `material-22-nov/devolucion-2-dic/_analisis/ANALISIS.md`. También mandó 17
+renders de la sucursal ("las únicas que hay que usar; las del manual de marca quedaron viejas").
+Pagó los USD 150 de imágenes.
+
+**Hecho (en local, `npm run build` y lint limpios, revisado con capturas en 1440, 1366×720 y 390):**
+
+- **Copy** (`content/landing.ts`): voseo, «Método Fosque (creado por Gerardo Fosque)», «Reformers»
+  por «camas», «Inversión» por «CAPEX», tope USD 270.000, Compacta 15-19, preventa 90 días, niveles y
+  pilares del boceto del 1-dic, y **«mayor productividad por clase» (+50% a +80%)** en vez de
+  facturación o ingresos (él dijo que eso era un error suyo).
+- **Arquitectura** (ex Salón): título «Diseño, Experiencia y Productividad», renders de Gerardo
+  flotando y un recorrido de seis (fachada, entrada, zona social, estar, vestuarios, salón).
+- **La Ecuación Financiera Inteligente**: las 4 ventajas con sus textos nuevos y una imagen por
+  ventaja que cambia al pasar (Reformer con gente, contenedor, esquema, maquetas en el mapa).
+- **Manifiesto**: frase por frase, grande y creciendo con el scroll, con cuatro paisajes (montaña,
+  bosque, horizonte, valle) y «Nuestro propósito» al final.
+- **Método**: el paso va al medio y más grande. **Letra general** +1 a 2 px (`globals.css`).
+- **Imágenes** (12, Nano Banana Pro en Higgsfield, 44,5 créditos; quedan ~110): reparto de 30 a 50
+  años sin canas, sala sin madera (panel verde liso), Reformers con la marca, sonrisas naturales en
+  la de negocios. Prompts: `assets/gen/out/devolucion-2-dic/generar.py` (fuera de git).
+- Simulador: 270.000 con 25; la inversión sigue la banda de cada formato. Imagen para compartir al día.
+
+**Falta:**
+
+- **Video de portada**: menos pies (o más corto), una sonrisa al inicio, sin canas en el cenital y
+  el panel verde liso. Es Seedance: mostrarle los cuadros iniciales a Lautaro antes de gastar.
+- OK de Lautaro → commit, push y deploy (comando abajo). Después, que lo vea Gerardo.
+- Dudas chicas: el título de Arquitectura (él dijo "diseño, experiencia y productividad, por ahí");
+  la comparativa conserva su título (lo aprobó en video) aunque el boceto trae otro.
+- Sigue de antes: WhatsApp y mail reales, `PRELOADER_SIEMPRE`, pilares 5 y 6, video vertical.
+
 ## 1-dic-2026 (cierre de sesión)
 
 Todo lo de abajo está **publicado** en https://fosque-reformer-franquicias.vercel.app y pusheado.

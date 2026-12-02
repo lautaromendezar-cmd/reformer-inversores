@@ -1,11 +1,12 @@
 "use client";
 
-// Bloque 4 (claro): el salón.
-// 1) Apertura: título y bajada centrados, con fotos flotando alrededor que se mueven a distinta
+// Bloque 4 (claro): la arquitectura de la sucursal.
+// 1) Apertura: título y bajada centrados, con renders flotando alrededor que se mueven a distinta
 //    velocidad con el scroll. En escritorio van a los costados; en celular, arriba y abajo.
+//    Debajo, el recorrido: seis renders, de la vereda al salón.
 // 2) La foto de la coreografía, que se abre con el scroll.
-// 3) Las cuatro ventajas: el Reformer queda fijo detrás y las tarjetas, escalonadas en dos
-//    columnas, le pasan por encima.
+// 3) «La Ecuación Financiera Inteligente»: las cuatro ventajas. La imagen queda fija detrás y
+//    cambia con cada tarjeta que le pasa por encima.
 // 4) Los dos formatos con su planta a escala y el simulador (tarjeta oscura).
 
 import Image from "next/image";
@@ -14,19 +15,23 @@ import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import Planta from "@/components/Planta";
 import Simulador from "./Simulador";
-import { salon, ventajas, formatos, formatosTabla } from "@/content/landing";
+import { salon, ecuacionInteligente, ventajas, formatos, formatosTabla } from "@/content/landing";
 import { fotos } from "@/lib/imagenes";
 import { movimientoReducido } from "@/lib/motion";
 
 gsap.registerPlugin(ScrollTrigger);
 
-// Fotos de la apertura: posición, tamaño y cuánto se desplazan (px) con el scroll.
+// Renders de la apertura: posición, tamaño y cuánto se desplazan (px) con el scroll.
+const sueltos = fotos.renders.flotantes;
 const flotantes = [
-  { foto: fotos.metodoSalaLlena, clase: "left-[-6vw] top-[1%] z-[1] aspect-[3/4] w-[36vw] lg:left-[-2vw] lg:top-[2%] lg:w-[17vw]", v: 70 },
-  { foto: fotos.lounge, clase: "left-[5vw] top-[80%] z-[2] aspect-[4/3] w-[44vw] lg:left-[6vw] lg:top-[54%] lg:w-[19vw]", v: 200 },
-  { foto: fotos.salonDomo, clase: "right-[-5vw] top-[5%] z-[2] aspect-[4/3] w-[46vw] lg:right-[-3vw] lg:top-[8%] lg:w-[21vw]", v: 160 },
-  { foto: fotos.metodoInstructores, clase: "right-[4vw] top-[77%] z-[1] aspect-[3/4] w-[30vw] lg:right-[6vw] lg:top-[50%] lg:w-[15vw]", v: 60 },
+  { foto: sueltos.fachada, clase: "left-[-6vw] top-[1%] z-[1] aspect-[3/4] w-[36vw] lg:left-[-2vw] lg:top-[2%] lg:w-[17vw]", v: 70 },
+  { foto: sueltos.barra, clase: "left-[5vw] top-[80%] z-[2] aspect-[4/3] w-[44vw] lg:left-[6vw] lg:top-[54%] lg:w-[19vw]", v: 200 },
+  { foto: sueltos.entrada, clase: "right-[-5vw] top-[5%] z-[2] aspect-[4/3] w-[46vw] lg:right-[-3vw] lg:top-[8%] lg:w-[21vw]", v: 160 },
+  { foto: sueltos.vestuario, clase: "right-[4vw] top-[77%] z-[1] aspect-[3/4] w-[30vw] lg:right-[6vw] lg:top-[50%] lg:w-[15vw]", v: 60 },
 ];
+
+// El recorrido: la fachada (vertical) ocupa las dos filas; arriba van dos y abajo tres.
+const celdas = ["row-span-2 lg:col-span-3", "lg:col-span-5", "lg:col-span-4", "lg:col-span-3", "lg:col-span-3", "col-span-2 lg:col-span-3"];
 
 export default function Salon() {
   const raiz = useRef<HTMLElement>(null);
@@ -51,8 +56,15 @@ export default function Salon() {
         { y: 16, opacity: 0 },
         { y: 0, opacity: 1, duration: 0.7, ease: "power3.out", stagger: 0.12, scrollTrigger: { trigger: "[data-salon-foto]", start: "top 30%", once: true } },
       );
-      // El Reformer fijo se acerca despacio mientras pasan las ventajas
-      gsap.fromTo("[data-ventajas-foto] img", { scale: 1 }, { scale: 1.14, ease: "none", scrollTrigger: { trigger: "[data-ventajas]", start: "top bottom", end: "bottom top", scrub: true } });
+      // La imagen fija se acerca despacio mientras pasan las ventajas...
+      gsap.fromTo("[data-ventajas-foto]", { scale: 1 }, { scale: 1.14, ease: "none", scrollTrigger: { trigger: "[data-ventajas]", start: "top bottom", end: "bottom top", scrub: true } });
+      // ...y cambia con cada tarjeta: manda la última que cruzó la línea del 40% de la pantalla (van
+      // de a dos, escalonadas: más abajo, la segunda le ganaría a la primera antes de que se lea)
+      const capas = gsap.utils.toArray<HTMLElement>("[data-ventaja-foto]");
+      const mostrar = (n: number) => capas.forEach((c, i) => gsap.to(c, { opacity: i === n ? 1 : 0, duration: 0.9, ease: "power2.inOut", overwrite: "auto" }));
+      gsap.utils.toArray<HTMLElement>("[data-ventaja]").forEach((v, i) => {
+        ScrollTrigger.create({ trigger: v, start: "top 40%", onEnter: () => mostrar(i), onLeaveBack: () => mostrar(Math.max(0, i - 1)) });
+      });
       // Los Reformers de cada planta se encienden de a uno
       gsap.utils.toArray<HTMLElement>("[data-formato]").forEach((f) => {
         gsap.fromTo(
@@ -92,6 +104,24 @@ export default function Salon() {
       </div>
 
       <div className="contenedor">
+        {/* 1b · El recorrido: de la vereda al salón */}
+        <ul className="mb-[clamp(3.5rem,7vw,6rem)] grid grid-cols-2 gap-3 [grid-auto-rows:clamp(8.5rem,34vw,13rem)] sm:gap-4 lg:grid-cols-12 lg:[grid-auto-rows:clamp(11rem,19vw,19rem)]" data-escalonar="0.07">
+          {salon.recorrido.map((p, i) => (
+            <li key={p.nombre} className={`oscuro group relative overflow-hidden rounded-[1.25rem] ${celdas[i]}`}>
+              <Image
+                src={fotos.renders.recorrido[i]}
+                alt={p.alt}
+                fill
+                placeholder="blur"
+                sizes="(min-width: 1024px) 40vw, 94vw"
+                className="object-cover transition-transform duration-[1.4s] ease-out group-hover:scale-[1.05]"
+              />
+              <div aria-hidden="true" className="absolute inset-0 bg-[linear-gradient(180deg,transparent_55%,rgb(23_17_14/0.72)_100%)]" />
+              <span className="absolute bottom-3 left-4 text-[length:var(--text-chico)] font-semibold">{p.nombre}</span>
+            </li>
+          ))}
+        </ul>
+
         {/* 2 · La foto del salón */}
         <figure className="relative">
           <div className="oscuro relative overflow-hidden rounded-[1.5rem]" data-salon-foto>
@@ -117,18 +147,37 @@ export default function Salon() {
           </div>
         </figure>
 
-        {/* 3 · Las cuatro ventajas: el Reformer fijo y las tarjetas pasándole por encima */}
-        <div className="mt-[clamp(4rem,8vw,7rem)] grid grid-cols-12 gap-x-6" data-ventajas>
+        {/* 3 · La Ecuación Financiera Inteligente: la imagen fija y las tarjetas pasándole por encima */}
+        <div className="mt-[clamp(4rem,8vw,7rem)] max-w-[52rem]">
+          <p className="antetitulo" data-revelar>
+            {ecuacionInteligente.antetitulo}
+          </p>
+          <h2 className="mt-5 text-[length:var(--text-h2)]" data-revelar="palabras">
+            {ecuacionInteligente.titulo}
+          </h2>
+        </div>
+        <div className="mt-[clamp(2.5rem,5vw,4rem)] grid grid-cols-12 gap-x-6" data-ventajas>
           <div className="sticky top-[calc(var(--alto-header)+0.75rem)] col-span-12 self-start lg:top-[13vh] lg:col-start-1 lg:col-end-9 lg:row-start-1">
             <div className="overflow-hidden rounded-[1.75rem]">
-              <div className="relative aspect-[3/2]" data-ventajas-foto>
-                <Image src={fotos.reformerTresCuartos} alt={salon.altReformer} fill placeholder="blur" sizes="(min-width: 1024px) 62vw, 94vw" className="object-cover" />
+              <div className="relative aspect-[3/2] will-change-transform" data-ventajas-foto>
+                {ventajas.map((v, i) => (
+                  <Image
+                    key={v.titulo}
+                    src={fotos.ventajas[i]}
+                    alt={v.alt}
+                    fill
+                    placeholder="blur"
+                    sizes="(min-width: 1024px) 62vw, 94vw"
+                    className={`object-cover ${i ? "opacity-0" : ""}`}
+                    data-ventaja-foto
+                  />
+                ))}
               </div>
             </div>
           </div>
           <ol className="relative z-10 col-span-12 -mt-[14vw] grid items-start gap-5 px-3 sm:grid-cols-2 sm:px-6 lg:px-0 lg:col-start-6 lg:col-end-13 lg:row-start-1 lg:mt-0 lg:gap-x-6 lg:gap-y-[10vh] lg:pb-[6vh] lg:pt-[38vh]">
             {ventajas.map((v, i) => (
-              <li key={v.titulo} className={`ventaja ${i % 2 ? "lg:mt-[16vh]" : ""}`} data-revelar>
+              <li key={v.titulo} className={`ventaja ${i % 2 ? "lg:mt-[16vh]" : ""}`} data-revelar data-ventaja>
                 <span className="antetitulo">Ventaja {String(i + 1).padStart(2, "0")}</span>
                 <h3 className="mt-4 text-[length:var(--text-h3)]">{v.titulo}</h3>
                 <p className="suave mt-3 text-[length:var(--text-chico)]">{v.texto}</p>

@@ -165,7 +165,7 @@ export default function Postulacion() {
 
             {estado === "sinEnvio" && (
               <div role="alert" className="mt-6 rounded-[0.75rem] border border-ambar-hondo/40 p-4 text-[length:var(--text-chico)]">
-                No pudimos enviar el formulario. Envíanos los mismos datos por WhatsApp y te respondemos igual:{" "}
+                No pudimos enviar el formulario. Envianos los mismos datos por WhatsApp y te respondemos igual:{" "}
                 <a href={enlaceWhatsApp(resumen)} target="_blank" rel="noopener noreferrer" className="font-semibold text-ambar-hondo underline underline-offset-4">
                   enviar por WhatsApp
                 </a>

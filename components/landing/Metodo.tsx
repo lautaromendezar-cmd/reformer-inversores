@@ -190,32 +190,34 @@ export default function Metodo() {
       <div ref={pista} className="relative hidden lg:block" style={{ height: `${pasos.length * 80 + 100}svh` }}>
         <div className="sticky top-0 h-[100svh]">
           <div className="contenedor grid h-full grid-cols-12 gap-x-[clamp(2rem,4vw,4.5rem)] pb-[clamp(2rem,4.5vh,3.5rem)] pt-[calc(var(--alto-header)+clamp(1.5rem,4vh,3rem))]">
-            <div className="col-span-5 flex min-h-0 flex-col justify-between">
+            {/* El paso va al medio de la columna y en grande (Gerardo, 2-dic: "que esta parte de abajo
+                sea más protagonista, acá en el medio, y que se pueda leer mejor") */}
+            <div className="col-span-5 flex min-h-0 flex-col">
               <div>
                 <p className="antetitulo" data-revelar>
                   {metodo.antetitulo}
                 </p>
-                <h2 className="mt-[2vh] text-[clamp(1.5rem,4.5vh,2.875rem)]" data-revelar="palabras">
+                <h2 className="mt-[2vh] text-[clamp(1.25rem,3.3vh,2.125rem)]" data-revelar="palabras">
                   {metodo.titulo}
                 </h2>
               </div>
 
-              <div>
+              <div className="my-auto pt-[2vh]">
                 {/* Todos los pasos apilados en la misma celda: el alto es el del más largo */}
-                <div className="grid items-end">
+                <div className="grid items-center">
                   {pasos.map((p, i) => (
                     <div key={i} data-paso-texto className="col-start-1 row-start-1" style={i > 0 ? { visibility: "hidden", opacity: 0 } : undefined}>
                       {p.numero && <p className="cifra acento text-[length:var(--text-chico)]">{p.numero}</p>}
-                      {p.titulo && <h3 className="mt-[1.2vh] text-[clamp(1.375rem,3.6vh,2.25rem)]">{p.titulo}</h3>}
+                      {p.titulo && <h3 className="mt-[1.2vh] text-[clamp(1.5rem,4.6vh,3rem)]">{p.titulo}</h3>}
                       {p.textos.map((t, j) => (
                         <p
                           key={j}
                           className={`mt-[1.6vh] ${
                             p.titulo
-                              ? "suave text-[clamp(0.9375rem,2.05vh,1.25rem)]"
+                              ? "suave text-[clamp(1.0625rem,2.5vh,1.5rem)] leading-snug"
                               : j === 0
-                                ? "text-[clamp(0.9375rem,2.15vh,1.3125rem)] leading-snug"
-                                : "suave text-[clamp(0.8125rem,1.75vh,1.0625rem)] leading-normal"
+                                ? "text-[clamp(1rem,2.35vh,1.4375rem)] leading-snug"
+                                : "suave text-[clamp(0.9375rem,2.05vh,1.25rem)] leading-snug"
                           }`}
                         >
                           {t}

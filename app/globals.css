@@ -36,9 +36,9 @@
   --text-h3: clamp(1.25rem, 1rem + 0.8vw, 1.875rem);
   --text-cita: clamp(1.5rem, 1rem + 2vw, 2.625rem);
   --text-cifra: clamp(1.875rem, 1.2rem + 1.8vw, 3.5rem);
-  --text-cuerpo: clamp(1.0625rem, 0.9rem + 0.36vw, 1.3125rem);
-  --text-chico: clamp(0.875rem, 0.78rem + 0.24vw, 1.0625rem);
-  --text-dato: clamp(0.75rem, 0.69rem + 0.14vw, 0.875rem);
+  --text-cuerpo: clamp(1.125rem, 0.95rem + 0.4vw, 1.4375rem);
+  --text-chico: clamp(0.9375rem, 0.83rem + 0.27vw, 1.1875rem);
+  --text-dato: clamp(0.8125rem, 0.74rem + 0.16vw, 0.9375rem);
 
   --ease-salida: cubic-bezier(0.22, 1, 0.36, 1);
 }

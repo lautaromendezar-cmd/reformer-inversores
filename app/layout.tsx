@@ -22,7 +22,7 @@ const indexar = process.env.NEXT_PUBLIC_ALLOW_INDEXING === "true";
 
 export const metadata: Metadata = {
   metadataBase: new URL(marca.url),
-  title: { default: `${marca.nombre} · Invierte en la evolución del Pilates Moderno`, template: `%s · ${marca.nombre}` },
+  title: { default: `${marca.nombre} · Invertí en la evolución del Pilates Moderno`, template: `%s · ${marca.nombre}` },
   description: marca.descripcion,
   openGraph: {
     title: marca.nombre,

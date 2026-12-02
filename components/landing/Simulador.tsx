@@ -1,6 +1,6 @@
 "use client";
 
-// Simulador: de 15 a 25 camas. La lógica es la del boceto (content/landing.ts, `simular`).
+// Simulador: de 15 a 25 Reformers. La lógica es la del boceto (content/landing.ts, `simular`).
 // Los números interpolan con GSAP y la planta enciende un Reformer por cada cama elegida.
 // "Postular con esta configuración" le pasa el rango de capital al formulario y baja hasta él.
 
@@ -70,7 +70,7 @@ export default function Simulador() {
             step={1}
             value={camas}
             onChange={(e) => setCamas(Number(e.target.value))}
-            aria-valuetext={`${camas} camas, formato ${r.formato.nombre}`}
+            aria-valuetext={`${camas} Reformers, formato ${r.formato.nombre}`}
             className="rango mt-2 w-full"
             style={{ "--lleno": `${((camas - t.min) / (t.max - t.min)) * 100}%` } as React.CSSProperties}
           />
@@ -128,7 +128,7 @@ export default function Simulador() {
             </dd>
           </div>
           <p className="sr-only" aria-live="polite">
-            {`${camas} camas, ${r.formato.nombre}. Canon USD ${fmt(r.canon)}. CAPEX total estimado USD ${fmt(r.capex)}.`}
+            {`${camas} Reformers, ${r.formato.nombre}. Canon USD ${fmt(r.canon)}. Inversión total estimada USD ${fmt(r.capex)}.`}
           </p>
         </dl>
       </div>

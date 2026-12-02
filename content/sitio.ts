@@ -5,7 +5,7 @@ export const marca = {
   corto: "Fosque Reformer",
   bajada: "Ecosistema de inversión B2B",
   descripcion:
-    "Invierte en la evolución del Pilates Moderno: salas de 15 a 25 Reformers, CAPEX al costo operativo y un modelo asociativo sin rotación. Etapa 1: Argentina y Uruguay.",
+    "Invertí en la evolución del Pilates Moderno: salas de 15 a 25 Reformers, inversión al costo operativo y un ecosistema asociativo sin rotación de personal. Etapa 1: Argentina y Uruguay.",
   // URL pública: NEXT_PUBLIC_SITE_URL en Vercel. El PDF habla de fosquereformer.com/inversores.
   url: process.env.NEXT_PUBLIC_SITE_URL || "https://fosque-reformer-partners.vercel.app",
   sitioB2C: "https://fosque-reformer.vercel.app", // TODO: validar con Gerardo — pasar al dominio final
