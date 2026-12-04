@@ -1,6 +1,6 @@
 # Continuar · Fosque Reformer, landing B2B de franquicias
 
-Estado al 24-nov-2026. Leer también `CLAUDE.md` (cómo está armado) y `DUDAS-PARA-GERARDO.md`.
+Estado al 4-dic-2026. Leer también `CLAUDE.md` (cómo está armado) y `DUDAS-PARA-GERARDO.md`.
 
 ## Dónde está
 
@@ -21,6 +21,16 @@ vercel deploy --prod --yes --scope lautaro-mendez-s-projects \
 ```
 
 Sin las variables, `--prod` pisa el sitio viejo de Partners.
+
+## 4-dic-2026 · Respuestas de Gerardo y video v6 (PUBLICADO)
+
+- Contestó las dudas: título de Arquitectura sí; comparativa queda «Las Mejores Franquicias de
+  Pilates del Mundo vs. Fosque Reformer»; «Productividad relativa» +150 % sí; estados de
+  territorios quedan y **se sumó Neuquén**. Siguen faltando WhatsApp comercial y mail (el
+  formulario no llega a nadie).
+- Audio: le encanta la página (un operador de franquicias, Mario Comi, dijo que está muy por encima
+  del promedio). Único pedido: **ninguna mujer sola en primer plano**, siempre varias en coreografía.
+  Se rehízo el plano 2 del video → `portada-cine6` (ver `ASSETS_TODO.md`).
 
 ## 2-dic-2026 · Devolución de Gerardo aplicada y PUBLICADA (página y video nuevo)
 

@@ -179,6 +179,8 @@ entre todo por momentos, no sólo el texto.
 
 - **Copy en voseo** y con las palabras de Gerardo: «Método Fosque (creado por Gerardo Fosque)»,
   «Reformers» (no «camas»), «Inversión» (no «CAPEX»), «productividad por clase» (no facturación).
+- **Nunca una mujer sola en primer plano** (4-dic): "le da un rostro a Fosque". Siempre varias
+  (3 a 5) en coreografía, que se lea la clase de dos filas de 7-8. Vale para fotos y video.
 - **Gente de las fotos: 30 a 50 años, pelo oscuro, casi sin canas, sonrisas naturales.** Reemplaza
   el criterio del 23-nov (edades variadas con canas). La sala no lleva madera: el mural verde es
   un panel liso. Los Reformers, como en `assets/img/render-salon.jpg`, con la marca en el riel.

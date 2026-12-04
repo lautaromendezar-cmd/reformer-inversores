@@ -44,7 +44,22 @@ autorización de Artagaveytia-Mantel antes de publicar.
 ### 3. Fotos reales (cuando exista la primera sede)
 Reemplazan a las de IA con el mismo nombre de archivo: clase llena, recepción, equipo de la sede.
 
-## Video de la portada, versión 5 (2-dic-2026) — la que está publicada
+## Video de la portada, versión 6 (4-dic-2026) — la que está publicada
+
+`public/video/portada-cine6.mp4` (1920×1080, 13,46 s) y `portada-cine6-movil.mp4`. Gerardo (audio
+del 4-dic): **nunca una mujer sola en primer plano**, "le da un rostro a Fosque"; siempre varias
+(3 a 5) en coreografía, que se lea la clase de dos filas de 7-8. Se cambió sólo el plano 2 (la
+«sonrisa»): ahora son cinco mujeres en fila, sincronizadas y sonriendo, con el sol atrás.
+
+- Cuadro: Nano Banana Pro con el plano viejo como referencia + una edición para llevarlo a la luz de
+  la sala. Video: Seedance 2.5, 5 s 720p (≈35 créditos, 17,5 de reintegro) + reescalado ByteDance 1080p.
+- **Montaje hecho desde el v5 publicado** (las fuentes del v5 están en la PC de casa): se corta el
+  logo en 1,54 s, entra el grupal (2,3 s desde el segundo 0,5 del clip) y se funde al general desde
+  3,58 s del v5; fundidos de 0,25 s. En celular, recorte en x=860 (la fila de la 2ª a la 5ª).
+  Script: `assets/gen/out/portada-4-dic/montaje.sh` (fuera de git). `PLANO_DEL_SOL` = 1,6.
+- Ojo: en celular el plano del contraluz muestra una sola silueta de espaldas (es el recorte).
+
+## Video de la portada, versión 5 (2-dic-2026) — reemplazada
 
 `public/video/portada-cine5.mp4` (1920×1080, 13,7 s) y `portada-cine5-movil.mp4`. Cambios por la
 devolución de Gerardo (menos pies, una sonrisa al inicio, sin canas, sin "cenefa" ni madera):
