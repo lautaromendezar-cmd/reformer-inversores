@@ -39,10 +39,8 @@ Sin las variables, `--prod` pisa el sitio viejo de Partners.
 
 1. **WhatsApp comercial y mail para las postulaciones** (pregunta 5 del mensaje del 4-dic, sin
    respuesta). Es lo único que bloquea: hoy el formulario no llega a nadie.
-2. **Pregunta 6** del mismo mensaje: no entró en la captura que pasó Lautaro; revisar en el WhatsApp
-   cuál era y si la contestó.
-3. Que vea el video v7 (plano grupal espejado) y diga si le cierra.
-4. Arrastradas de `DUDAS-PARA-GERARDO.md` sin cerrar por escrito: si el **Dossier Financiero** en PDF
+2. Que vea el video v7 (plano grupal espejado) y diga si le cierra.
+3. Arrastradas de `DUDAS-PARA-GERARDO.md` sin cerrar por escrito: si el **Dossier Financiero** en PDF
    existe (el formulario promete enviarlo), si el «LTV promedio > 18 meses» es dato suyo, y si la
    comparativa puede salir con los nombres de Club Pilates / JETSET / STRONG (¿lo vio Francorp?).
 
