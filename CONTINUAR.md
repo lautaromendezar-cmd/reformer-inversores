@@ -35,6 +35,21 @@ Sin las variables, `--prod` pisa el sitio viejo de Partners.
 - El video de portada ya no muestra el botón de play de iPhone (ahorro de batería): se oculta por CSS
   (`video[data-video-fondo]`) y `Portada.tsx` reintenta el play al primer toque/scroll y al volver a la pestaña.
 
+### Cierre del 4-dic: lo que Gerardo todavía debe
+
+1. **WhatsApp comercial y mail para las postulaciones** (pregunta 5 del mensaje del 4-dic, sin
+   respuesta). Es lo único que bloquea: hoy el formulario no llega a nadie.
+2. **Pregunta 6** del mismo mensaje: no entró en la captura que pasó Lautaro; revisar en el WhatsApp
+   cuál era y si la contestó.
+3. Que vea el video v7 (plano grupal espejado) y diga si le cierra.
+4. Arrastradas de `DUDAS-PARA-GERARDO.md` sin cerrar por escrito: si el **Dossier Financiero** en PDF
+   existe (el formulario promete enviarlo), si el «LTV promedio > 18 meses» es dato suyo, y si la
+   comparativa puede salir con los nombres de Club Pilates / JETSET / STRONG (¿lo vio Francorp?).
+
+Lo de la lista "Falta" del 2-dic quedó resuelto (vio la versión, contestó el resumen, video
+reemplazado). Siguen pendientes nuestros: `PRELOADER_SIEMPRE`, fotos de los pilares 5 y 6, video
+vertical nativo, y en celular el plano del contraluz es una sola silueta de espaldas (recorte).
+
 ## 2-dic-2026 · Devolución de Gerardo aplicada y PUBLICADA (página y video nuevo)
 
 Gerardo contestó con un audio, 3 videos sobre la página y 9 sobre el PDF de 8 preguntas. Todo
