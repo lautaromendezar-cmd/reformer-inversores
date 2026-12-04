@@ -352,7 +352,7 @@ export const manifiesto = {
   alt: "Silueta a contraluz de una mujer estirándose de costado sobre un Reformer, frente a una montaña entre nubes",
 };
 
-// DUDA: los estados ("Cupos Limitados", "En Evaluación") los puso la IA del boceto.
+// Estados confirmados por Gerardo el 4-dic ("dejalo así"); Neuquén sumado a su pedido.
 export const territorios = {
   antetitulo: "Etapa 1 · Territorios protegidos",
   titulo: "Expansión Argentina & Uruguay",
@@ -367,6 +367,7 @@ export const territorios = {
     { pais: "AR", nombre: "GBA Norte / Oeste / Sur (Nordelta, San Isidro, V. López)", formato: "Boutique Flagship (20-25 Reformers)", estado: "Disponible" },
     { pais: "AR", nombre: "Córdoba — Cerro de las Rosas / Nueva Córdoba", formato: "Compacta o Flagship", estado: "Disponible" },
     { pais: "AR", nombre: "Rosario & Mendoza — Zonas ABC1", formato: "Compacta o Flagship", estado: "Disponible" },
+    { pais: "AR", nombre: "Neuquén — Zonas ABC1", formato: "Compacta o Flagship", estado: "Disponible" },
     { pais: "UY", nombre: "Montevideo — Carrasco / Pocitos / Punta Carretas", formato: "Boutique Flagship (20-25 Reformers)", estado: "Disponible" },
     { pais: "UY", nombre: "Punta del Este — Península / Manantiales", formato: "Boutique Flagship (20-25 Reformers)", estado: "En Evaluación" },
   ],
