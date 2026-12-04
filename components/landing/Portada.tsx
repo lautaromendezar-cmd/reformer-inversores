@@ -19,7 +19,7 @@
 // Fuentes y prompts en assets/gen/out/portada-1-dic/; cómo se armó, en ASSETS_TODO.md.
 
 import Link from "next/link";
-import { useLayoutEffect, useRef } from "react";
+import { useEffect, useLayoutEffect, useRef } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { SplitText } from "gsap/SplitText";
@@ -32,6 +32,34 @@ gsap.registerPlugin(ScrollTrigger, SplitText);
 export default function Portada() {
   const raiz = useRef<HTMLElement>(null);
   const video = useRef<HTMLVideoElement>(null);
+
+  // Que el video corra siempre. iPhone con ahorro de batería (o Safari al volver a la pestaña)
+  // bloquea o pausa el autoplay y muestra su botón de play sobre el póster: el botón se oculta
+  // por CSS (globals.css) y acá se reintenta el play al primer toque/scroll y al volver.
+  useEffect(() => {
+    const v = video.current;
+    if (!v || movimientoReducido()) return;
+    v.muted = true;
+    v.defaultMuted = true;
+    const intentar = () => {
+      if (v.paused) v.play().catch(() => {});
+    };
+    const alVolver = () => {
+      if (document.visibilityState === "visible") intentar();
+    };
+    const eventos = ["touchstart", "pointerdown", "scroll", "keydown"] as const;
+    eventos.forEach((e) => window.addEventListener(e, intentar, { passive: true }));
+    document.addEventListener("visibilitychange", alVolver);
+    window.addEventListener("pageshow", intentar);
+    v.addEventListener("canplay", intentar);
+    intentar();
+    return () => {
+      eventos.forEach((e) => window.removeEventListener(e, intentar));
+      document.removeEventListener("visibilitychange", alVolver);
+      window.removeEventListener("pageshow", intentar);
+      v.removeEventListener("canplay", intentar);
+    };
+  }, []);
 
   useLayoutEffect(() => {
     const el = raiz.current;
@@ -124,12 +152,16 @@ export default function Portada() {
           muted
           loop
           playsInline
-          preload="metadata"
-          poster="/video/portada-cine6.jpg"
+          controls={false}
+          disablePictureInPicture
+          disableRemotePlayback
+          data-video-fondo
+          preload="auto"
+          poster="/video/portada-cine7.jpg"
           aria-label={portada.alt}
         >
-          <source media="(max-width: 767px)" src="/video/portada-cine6-movil.mp4" type="video/mp4" />
-          <source src="/video/portada-cine6.mp4" type="video/mp4" />
+          <source media="(max-width: 767px)" src="/video/portada-cine7-movil.mp4" type="video/mp4" />
+          <source src="/video/portada-cine7.mp4" type="video/mp4" />
         </video>
       </div>
       {/* Velo: oscurece abajo y a la izquierda, donde va el texto; el sol queda limpio */}

@@ -860,3 +860,17 @@ header[data-sobre-video] .boton-noche {
 header[data-sobre-video] .boton-noche span {
   color: inherit;
 }
+/* Videos de fondo: nunca mostrar el botón de play ni controles de iOS/Safari (cuando el
+   ahorro de batería bloquea el autoplay, queda el póster limpio hasta el primer toque). */
+video[data-video-fondo]::-webkit-media-controls,
+video[data-video-fondo]::-webkit-media-controls-panel,
+video[data-video-fondo]::-webkit-media-controls-overlay-play-button,
+video[data-video-fondo]::-webkit-media-controls-start-playback-button,
+video[data-video-fondo]::-webkit-media-controls-play-button {
+  display: none !important;
+  -webkit-appearance: none;
+  opacity: 0 !important;
+}
+video[data-video-fondo] {
+  pointer-events: none;
+}

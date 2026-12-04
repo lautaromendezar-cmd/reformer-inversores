@@ -30,7 +30,10 @@ Sin las variables, `--prod` pisa el sitio viejo de Partners.
   formulario no llega a nadie).
 - Audio: le encanta la página (un operador de franquicias, Mario Comi, dijo que está muy por encima
   del promedio). Único pedido: **ninguna mujer sola en primer plano**, siempre varias en coreografía.
-  Se rehízo el plano 2 del video → `portada-cine6` (ver `ASSETS_TODO.md`).
+  Se rehízo el plano 2 del video → `portada-cine7`, espejado para que miren hacia el texto (ver
+  `ASSETS_TODO.md`).
+- El video de portada ya no muestra el botón de play de iPhone (ahorro de batería): se oculta por CSS
+  (`video[data-video-fondo]`) y `Portada.tsx` reintenta el play al primer toque/scroll y al volver a la pestaña.
 
 ## 2-dic-2026 · Devolución de Gerardo aplicada y PUBLICADA (página y video nuevo)
 

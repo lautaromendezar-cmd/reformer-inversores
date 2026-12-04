@@ -44,7 +44,14 @@ autorización de Artagaveytia-Mantel antes de publicar.
 ### 3. Fotos reales (cuando exista la primera sede)
 Reemplazan a las de IA con el mismo nombre de archivo: clase llena, recepción, equipo de la sede.
 
-## Video de la portada, versión 6 (4-dic-2026) — la que está publicada
+## Video de la portada, versión 7 (4-dic-2026) — la que está publicada
+
+`portada-cine7.mp4` / `-movil.mp4`: el mismo plano grupal **espejado para que las mujeres miren a la
+izquierda, hacia el texto** (pedido de Lautaro, composición). Se espejó el cuadro, se repintaron con
+Nano Banana las leyendas «FOSQUE REFORMER» que quedaban al revés y se volvió a animar con Seedance
+(dolly hacia la izquierda). Recorte de celular en x=300 (cuatro mujeres con el sol). Mismo `montaje.sh`.
+
+## Video de la portada, versión 6 (4-dic-2026) — reemplazada
 
 `public/video/portada-cine6.mp4` (1920×1080, 13,46 s) y `portada-cine6-movil.mp4`. Gerardo (audio
 del 4-dic): **nunca una mujer sola en primer plano**, "le da un rostro a Fosque"; siempre varias
